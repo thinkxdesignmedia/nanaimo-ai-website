@@ -1,0 +1,14 @@
+<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="256" height="256" fill="#1e40af"/>
+
+  <!-- Monogram: "NA" with modern styling -->
+  <g id="monogram">
+    <!-- N shape -->
+    <path d="M 60 220 L 60 60 L 100 100 L 100 220" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- A shape -->
+    <path d="M 140 220 L 170 60 L 200 220" stroke="#0ea5e9" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="150" y1="140" x2="190" y2="140" stroke="#0ea5e9" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>
