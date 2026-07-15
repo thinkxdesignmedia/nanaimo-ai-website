@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const faqs = [
+  {
+    q: "Will AI replace my staff?",
+    a: "No. AI is a force multiplier, not a replacement. It handles repetitive tasks (data entry, scheduling, follow-ups) so your team can focus on relationships, problem-solving, and revenue-generating work. Most clients report their best people become even more valuable when freed from busywork."
+  },
+  {
+    q: "How long does implementation take?",
+    a: "Depends on scope. Simple automations take 2–3 weeks. Mid-range projects (multiple workflows, integrations) take 6–8 weeks. Complex overhauls take 12+ weeks. We give fixed timelines after the audit."
+  },
+  {
+    q: "What if it doesn't work?",
+    a: "We pilot on low-risk workflows first. If the pilot doesn't deliver measurable time or cost savings, we adjust or stop before full implementation. You only pay for solutions that actually work."
+  },
+  {
+    q: "What about privacy and data security?",
+    a: "All our implementations comply with PIPA and BC privacy law. Data stays on your servers or approved Canadian infrastructure. We don't sell data or train models on your information. AI assists; humans maintain control."
+  },
+  {
+    q: "How much does this cost?",
+    a: "Depends on scope. Simple automation: $5–15K. Mid-range: $15–35K. Full overhauls: $35–75K+. Most clients recoup costs in 3–6 months through time savings or revenue gains. See our pricing guide for detailed examples."
+  },
+  {
+    q: "Do I own the system?",
+    a: "Yes. You own your workflows, integrations, and any custom code we build. You're never locked in. You can walk away anytime (though most clients don't because the ROI keeps flowing)."
+  },
+  {
+    q: "What if we need ongoing support?",
+    a: "We offer tiered support plans: $200–500/month for monitoring and updates, or hourly support at $100/hour for ad-hoc needs. Most clients start with monitoring and scale up as they add new automations."
+  },
+  {
+    q: "What tools do you use?",
+    a: "We're tool-agnostic. We work with your existing systems (CRM, invoicing, dispatch software, etc.) and integrate them with AI. We don't force expensive proprietary systems on you."
+  },
+  {
+    q: "How do you measure success?",
+    a: "We define success metrics before we build: time saved per week, revenue gained, error reduction, customer satisfaction. We track these during and after implementation. If metrics aren't hitting targets, we iterate."
+  },
+  {
+    q: "Can we start small and scale?",
+    a: "Absolutely. We recommend starting with your highest-ROI automation first (usually dispatch, invoicing, or lead intake), proving value, then expanding. This reduces risk and builds confidence across your team."
+  },
+  {
+    q: "What's the free audit?",
+    a: "30 minutes with your team, mapping out your biggest bottlenecks, identifying quick wins, and scoping a realistic 3-month pilot. No obligation, no sales pressure. We give you actionable recommendations whether you hire us or not."
+  },
+  {
+    q: "Do you work with other consultants or agencies?",
+    a: "Yes. We often work alongside marketing agencies, IT consultants, and other service providers. We're happy to integrate with your existing vendor relationships."
+  },
+];
+---
+
+<Layout
+  title="AI Consulting FAQs | NanaimoAI"
+  description="Answers to common questions about AI implementation, costs, and ROI for Nanaimo businesses."
+  schema={{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
+  }}
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">FAQ</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          Questions About AI Consulting?
+        </h1>
+        <p class="text-xl text-neutral-600">
+          Honest answers to the questions most Nanaimo business owners ask.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="py-20">
+    <div class="container max-w-3xl">
+      <div class="space-y-6">
+        {faqs.map((item) => (
+          <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer hover:border-primary transition-colors">
+            <summary class="font-semibold text-neutral-900 flex justify-between items-center">
+              <span>{item.q}</span>
+              <span class="text-primary text-2xl leading-none">+</span>
+            </summary>
+            <p class="text-neutral-600 mt-4">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-neutral-50">
+    <div class="container text-center">
+      <h2 class="text-4xl font-bold mb-4">Still have questions?</h2>
+      <p class="text-xl text-neutral-600 mb-8">Book a free 30-minute audit. We'll answer anything you have.</p>
+      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+    </div>
+  </section>
+</Layout>

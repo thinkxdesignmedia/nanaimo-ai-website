@@ -1,0 +1,219 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "NanaimoAI",
+  "areaServed": "Nanaimo, BC",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nanaimo",
+    "addressRegion": "BC"
+  },
+  "telephone": "{{PHONE}}",
+  "email": "{{EMAIL}}"
+};
+---
+
+<Layout
+  title="AI Consulting & Automation Services in Nanaimo, BC | NanaimoAI"
+  description="AI automation for Nanaimo businesses. Workflow automation, chatbots, dispatch optimization. Cut costs and save time."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Nanaimo</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          AI Automation for Nanaimo Businesses
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          Reduce manual work, eliminate scheduling conflicts, answer customer questions 24/7. AI built for Nanaimo's business landscape.
+        </p>
+        <a href="#contact" class="btn-primary">Book Free Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Focus -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-4">Why AI Now for Nanaimo Businesses?</h2>
+      <p class="text-lg text-neutral-600 mb-8">
+        Nanaimo's business environment is changing fast. Labor is tighter. Customers expect faster responses. Margins are tighter than ever. AI automation isn't a luxury anymore—it's competitive necessity.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Nanaimo Has Labor Shortage</h3>
+          <p class="text-neutral-700">
+            You can't find enough staff at any price. AI handles the work your team shouldn't be doing, making existing people 30–50% more productive.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Your Competitors Don't Have AI Yet</h3>
+          <p class="text-neutral-700">
+            First-mover advantage is real. The Nanaimo business that optimizes first owns their category. Act now before the bigger players move in.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Your Customers Expect 24/7</h3>
+          <p class="text-neutral-700">
+            Your 9-to-5 won't cut it anymore. AI chatbots answer questions at 2am. Automation never sleeps. You match big-business service at small-business cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">We Work With Nanaimo's Key Industries</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <a href="/services/trades" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Trades & Construction</h3>
+          <p class="text-neutral-600 mb-4">Dispatch optimization, quote automation, job site management. Book more jobs without adding headcount.</p>
+          <p class="text-primary font-semibold no-underline">Learn more →</p>
+        </a>
+
+        <a href="/services/professional-services" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Professional Services</h3>
+          <p class="text-neutral-600 mb-4">Law firms, accounting practices, real estate. Cut admin, bill more hours, serve more clients.</p>
+          <p class="text-primary font-semibold no-underline">Learn more →</p>
+        </a>
+
+        <a href="/services/chatbots" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Customer Service</h3>
+          <p class="text-neutral-600 mb-4">AI chatbots answer questions 24/7, qualify leads, book appointments. Your team handles the complex stuff.</p>
+          <p class="text-primary font-semibold no-underline">Learn more →</p>
+        </a>
+
+        <a href="/services/automation" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Workflow Automation</h3>
+          <p class="text-neutral-600 mb-4">Data entry, approvals, handoffs. Automate the repetitive work your team hates.</p>
+          <p class="text-primary font-semibold no-underline">Learn more →</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Advantage -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Why a Local AI Consultant?</h2>
+
+      <div class="space-y-6 max-w-3xl">
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="inline-block w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-bold">
+              ✓
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">We Know Nanaimo's Economy</h3>
+            <p class="text-neutral-700">
+              Your margin structure, your labor situation, your customer base. A consultant from Vancouver doesn't have this context.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="inline-block w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-bold">
+              ✓
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">No Time Zone Issues</h3>
+            <p class="text-neutral-700">
+              We're here. Call us. Meet with us. Problem-solving is face-to-face when it counts.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="inline-block w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-bold">
+              ✓
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Long-Term Partnership</h3>
+            <p class="text-neutral-700">
+              We're building a reputation in Nanaimo. We have skin in the game. We won't disappear after launch.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="flex-shrink-0">
+            <div class="inline-block w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-bold">
+              ✓
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Predictable Pricing</h3>
+            <p class="text-neutral-700">
+              Fixed quotes. No travel surcharges. No "Vancouver prices." We price for Nanaimo's market.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12 text-center">Trusted by Nanaimo Businesses</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6 bg-white border border-neutral-200 rounded-lg">
+          <p class="text-sm font-semibold text-neutral-600 uppercase mb-2">HVAC Contractor</p>
+          <p class="text-neutral-700">
+            "Dispatch automation saved us 6 hours a week and let us take 2–3 more jobs per week. Payback in 4 months."
+          </p>
+        </div>
+
+        <div class="text-center p-6 bg-white border border-neutral-200 rounded-lg">
+          <p class="text-sm font-semibold text-neutral-600 uppercase mb-2">Law Practice</p>
+          <p class="text-neutral-700">
+            "Contract review automation cut our admin time by half. We now serve 50% more clients with the same team."
+          </p>
+        </div>
+
+        <div class="text-center p-6 bg-white border border-neutral-200 rounded-lg">
+          <p class="text-sm font-semibold text-neutral-600 uppercase mb-2">Real Estate</p>
+          <p class="text-neutral-700">
+            "Chatbot answers lead questions 24/7. We're closing 20% more deals because prospects get instant responses."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="py-20 bg-neutral-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-4xl font-bold mb-4 text-center">Ready to Automate Your Nanaimo Business?</h2>
+        <p class="text-xl text-neutral-600 text-center mb-12">
+          Book a free audit. We'll identify your highest-ROI automation opportunities and give you a concrete plan.
+        </p>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Layout>

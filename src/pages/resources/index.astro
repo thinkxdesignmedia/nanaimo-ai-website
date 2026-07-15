@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const articles = [
+  {
+    title: "AI for Small Business in BC: A Plain-English Starting Guide",
+    slug: "ai-for-small-business-bc",
+    excerpt: "What AI actually does. Which tasks to automate first. How to know if you're ready. Everything a skeptical BC business owner needs to know.",
+    date: "2026-01-15",
+    category: "Getting Started"
+  },
+  {
+    title: "10 Tasks a Nanaimo Business Can Automate With AI This Month",
+    slug: "10-tasks-ai-automate-this-month",
+    excerpt: "Practical, implementable automations you can start today. Lead intake. Invoice generation. Customer follow-ups. Dispatch. Here's what actually works.",
+    date: "2026-01-20",
+    category: "How-To"
+  },
+  {
+    title: "AI Chatbots for Trades Businesses: Do They Actually Book Jobs?",
+    slug: "ai-chatbots-trades-booking",
+    excerpt: "Honest assessment of chatbot ROI for construction, HVAC, plumbing. What works. What doesn't. Real data from real deployments.",
+    date: "2026-01-25",
+    category: "Trades"
+  },
+  {
+    title: "ChatGPT vs Claude vs Gemini for Business Use: Honest Comparison",
+    slug: "chatgpt-claude-gemini-business",
+    excerpt: "Which AI model actually works best for your business? Speed, cost, accuracy, and trustworthiness compared head-to-head.",
+    date: "2026-02-01",
+    category: "Tools"
+  },
+  {
+    title: "How Much Does It Cost to Implement AI in a Small Business?",
+    slug: "cost-implement-ai-small-business",
+    excerpt: "Real 2026 pricing. Automation costs. Chatbot costs. What's included. What's not. How fast you recoup the investment.",
+    date: "2026-02-05",
+    category: "Pricing"
+  },
+  {
+    title: "AI and PIPA: What BC Businesses Need to Know About Privacy",
+    slug: "ai-pipa-privacy-bc",
+    excerpt: "PIPA compliance for AI implementations. Data storage. Model training. When you need legal review. What's actually required.",
+    date: "2026-02-10",
+    category: "Legal"
+  },
+  {
+    title: "Will AI Replace Bookkeepers, Dispatchers, and Admin Staff? What's Realistic",
+    slug: "ai-replace-staff-realistic",
+    excerpt: "Honest answer: No. But it will change every job. Here's what actually happens when you implement AI. How roles evolve. Why people stay happier.",
+    date: "2026-02-15",
+    category: "Trends"
+  },
+  {
+    title: "5 Signs Your Business Is Wasting Money on Manual Work AI Could Do",
+    slug: "5-signs-wasting-money-manual-work",
+    excerpt: "If you see these patterns, you have low-hanging fruit. Identify where AI will save the most money and time fastest.",
+    date: "2026-02-20",
+    category: "Diagnosis"
+  }
+];
+---
+
+<Layout
+  title="AI Resources for BC Small Businesses | NanaimoAI Blog"
+  description="Free guides on AI implementation, automation ROI, chatbots, and AI for small business in BC. Plain-English explanations for skeptical business owners."
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Resources</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          AI Guides Built for Skeptical Business Owners
+        </h1>
+        <p class="text-xl text-neutral-600">
+          No buzzwords. No hype. Just practical, actionable guides to AI implementation, automation, and ROI for BC businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles Grid -->
+  <section class="py-20">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {articles.map((article) => (
+          <a href={`/resources/${article.slug}`} class="block bg-white p-8 border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+            <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-2">
+              {article.category}
+            </p>
+            <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline hover:text-primary transition-colors">
+              {article.title}
+            </h3>
+            <p class="text-neutral-600 mb-4">
+              {article.excerpt}
+            </p>
+            <p class="text-xs text-neutral-500">
+              {new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-white border-y border-neutral-200">
+    <div class="container text-center">
+      <h2 class="text-4xl font-bold mb-4">Need More Specific Help?</h2>
+      <p class="text-xl text-neutral-600 mb-8">
+        These guides are free. Real consulting is personalized. Book a free audit to discuss your specific situation.
+      </p>
+      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+    </div>
+  </section>
+</Layout>

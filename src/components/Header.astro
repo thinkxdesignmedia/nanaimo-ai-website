@@ -1,0 +1,39 @@
+---
+const menuItems = [
+  { label: 'Services', href: '#services' },
+  { label: 'Resources', href: '/resources/' },
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-white border-b border-neutral-200">
+  <nav class="container flex items-center justify-between py-4">
+    <a href="/" class="text-2xl font-bold text-primary no-underline">
+      NanaimoAI
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      {menuItems.map((item) => (
+        <a
+          href={item.href}
+          class="text-neutral-700 hover:text-primary transition-colors font-medium no-underline"
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <a href="/contact" class="btn-primary hidden md:inline-block">
+      Book Free Audit
+    </a>
+
+    <!-- Mobile menu toggle (placeholder for interactivity) -->
+    <button class="md:hidden text-neutral-700">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </nav>
+</header>

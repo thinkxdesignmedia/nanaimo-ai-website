@@ -1,0 +1,257 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI for Small Business in BC: A Plain-English Starting Guide",
+  "description": "What AI actually does for small businesses. Which tasks to automate first. How to know if you're ready.",
+  "author": {
+    "@type": "Organization",
+    "name": "NanaimoAI"
+  },
+  "datePublished": "2026-01-15",
+  "image": "https://nanaimoai.com/og-image.jpg"
+};
+---
+
+<Layout
+  title="AI for Small Business in BC: A Plain-English Guide | NanaimoAI"
+  description="What AI actually does. Which tasks to automate first. Everything a skeptical BC business owner needs to know about AI implementation."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container max-w-3xl">
+      <nav class="mb-8">
+        <a href="/resources" class="text-primary hover:underline">Resources</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Article</span>
+      </nav>
+
+      <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+        AI for Small Business in BC: A Plain-English Starting Guide
+      </h1>
+
+      <div class="flex gap-6 text-sm text-neutral-600 mb-8">
+        <p>January 15, 2026</p>
+        <p>•</p>
+        <p>8 min read</p>
+      </div>
+
+      <p class="text-xl text-neutral-600">
+        You've heard the hype. AI will transform your business. But what does that actually mean? What can it do for you right now? When should you be skeptical? Here's what you need to know.
+      </p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="py-20">
+    <div class="container max-w-3xl prose prose-lg">
+      <h2>What AI Actually Does (Not What Vendors Say It Does)</h2>
+
+      <p>
+        Let's start with a clear definition: AI is software that can read patterns in data and make decisions based on those patterns. That's it. It's not magic. It's not going to wake up one day and replace your business. It's a tool—like email, spreadsheets, or a CRM.
+      </p>
+
+      <p>
+        Here's what AI is good at:
+      </p>
+
+      <ul>
+        <li><strong>Repetitive tasks with clear rules:</strong> "If customer doesn't pay in 30 days, send reminder" or "match this service request to available technician"</li>
+        <li><strong>Spotting patterns:</strong> Which customers are likely to churn? Which jobs are most profitable? Which times are busiest?</li>
+        <li><strong>Generating first drafts:</strong> Contract outline, email response, quote template</li>
+        <li><strong>Processing large amounts of data:</strong> Summarize 50 documents. Extract key terms from contracts. Organize customer feedback.</li>
+      </ul>
+
+      <p>
+        Here's what AI is terrible at:
+      </p>
+
+      <ul>
+        <li><strong>Making judgment calls:</strong> Should we fire this customer? Is this person trustworthy? AI can't answer those.</li>
+        <li><strong>Handling novel situations:</strong> "A customer is threatening to sue." "The market just crashed." AI was trained on history, not future edge cases.</li>
+        <li><strong>Understanding your business context:</strong> Why a customer is worth keeping even if they're unprofitable right now. Why a deal matters for strategic reasons.</li>
+      </ul>
+
+      <h2>The Real ROI: Not Revenue. Hours and Accuracy.</h2>
+
+      <p>
+        Stop waiting for AI to magically double your revenue. That's not how it works for most small businesses. Here's what actually happens:
+      </p>
+
+      <p>
+        <strong>You reclaim 5–15 hours per week of your team's time.</strong> This happens because someone stops manually doing work—data entry, scheduling, email follow-ups, invoice processing—and the system does it instead. A human reviews the output (because AI still makes mistakes), but it's 80% faster.
+      </p>
+
+      <p>
+        <strong>You reduce errors by 30–50%.</strong> Humans get tired. They skip steps. They forget. AI doesn't. This means fewer billing mistakes, fewer scheduling conflicts, fewer customer complaints.
+      </p>
+
+      <p>
+        <strong>Your team can take on more work with the same headcount.</strong> When dispatch automation saves your dispatcher 6 hours per week, they can handle 2–3 more jobs per week without burning out. That's where your incremental revenue comes from.
+      </p>
+
+      <p>
+        If you have a crew of 8 people and one person is spending 2–3 hours per day on busywork, that's essentially 0.4 FTE of overhead you can recover. At $50–70K/year salary, that's real money.
+      </p>
+
+      <h2>Where Most Small Businesses Find Quick Wins</h2>
+
+      <p>
+        Here's what we see work best for Nanaimo businesses:
+      </p>
+
+      <h3>Lead Intake & Qualification</h3>
+      <p>
+        Customer fills a form on your website. AI extracts the info, puts it in your CRM, and flags it based on size/urgency. Your sales person gets a pre-qualified lead instead of raw data. Time saved: 1–2 hours per day.
+      </p>
+
+      <h3>Invoice Processing & Follow-Up</h3>
+      <p>
+        Job done → invoice auto-generated → sent to customer → payment reminder (if not paid in 20 days) → all automatic. Your accountant doesn't type a single invoice. Time saved: 3–4 hours per week.
+      </p>
+
+      <h3>Appointment Reminders & No-Show Reduction</h3>
+      <p>
+        Day before appointment: customer gets text/email reminder. 48 hours out: second reminder if they haven't confirmed. No-shows drop 20–30%. Revenue doesn't leak away.
+      </p>
+
+      <h3>Dispatch & Routing (Trades)</h3>
+      <p>
+        For plumbers, HVAC, electricians: AI matches jobs to available technicians, optimizes routes, tracks time. Dispatcher goes from "coordinating all day" to "handling exceptions." 2–3 more jobs per week fit.
+      </p>
+
+      <h3>Customer Support Chatbot</h3>
+      <p>
+        "When are you open?" "Do you have X in stock?" "How much does this cost?" AI chatbot answers. Open 24/7. Your team handles 1% of inquiries instead of 30%. Time saved: 4–6 hours per week.
+      </p>
+
+      <h2>How to Know If You're Ready</h2>
+
+      <p>
+        You don't need to be tech-savvy. You don't need a big IT budget. But you do need:
+      </p>
+
+      <ul>
+        <li><strong>A clear bottleneck:</strong> "We waste 10 hours per week on X." Not vague time waste. Specific, measurable time waste.</li>
+        <li><strong>Repeatable processes:</strong> The work follows the same steps every time. AI learns patterns. If your process is random, AI can't help.</li>
+        <li><strong>Willingness to change:</strong> Automation doesn't work if your team keeps the old manual process "just in case." Commitment matters.</li>
+        <li><strong>Measurement:</strong> You need to know what success looks like. "We'll save 6 hours per week" or "We'll reduce errors by 40%."</li>
+      </ul>
+
+      <h2>How Much Does This Cost?</h2>
+
+      <p>
+        Simple automation: $5–15K. Setup, integration, testing, training. Payback: 3–6 months if you actually use it.
+      </p>
+
+      <p>
+        Complex workflows with multiple integrations: $20–40K. Longer payback (6–12 months), but bigger impact.
+      </p>
+
+      <p>
+        Ongoing support: $200–500/month. Monitoring, updates, handling edge cases.
+      </p>
+
+      <p>
+        If the payback is longer than 6 months, you probably don't have a good fit yet. Keep looking for your biggest bottleneck.
+      </p>
+
+      <h2>The Risks You Should Actually Worry About</h2>
+
+      <p>
+        Not killer robots. Not job replacement (not yet). Here's what's real:
+      </p>
+
+      <ul>
+        <li><strong>Data privacy:</strong> Make sure your AI vendor keeps data in Canada and doesn't train models on your proprietary info. PIPA is law in BC.</li>
+        <li><strong>System Lock-In:</strong> Avoid vendors who hold your data hostage. You should own your workflows, be able to export your data, move to another system.</li>
+        <li><strong>Overdependence:</strong> If an AI system breaks and your team has forgotten how to do the work manually, you're stuck. Train people on both.</li>
+        <li><strong>Automation Bias:</strong> AI is wrong sometimes. A human still needs to review critical decisions before they're final.</li>
+      </ul>
+
+      <h2>What to Do Next</h2>
+
+      <p>
+        Step 1: Identify your biggest time-waster. Measure it. "We spend 12 hours per week on X."
+      </p>
+
+      <p>
+        Step 2: Talk to an AI consultant about that specific problem. Not "what can AI do?" but "can AI fix this?"
+      </p>
+
+      <p>
+        Step 3: Get a fixed price quote. Pilot on a small version of the problem first. Prove the ROI before scaling.
+      </p>
+
+      <p>
+        Step 4: If the pilot works, roll out. If it doesn't, walk away. No long-term contracts.
+      </p>
+
+      <p>
+        Most businesses find that their biggest bottleneck is worth $20–40K to automate. And payback happens in 3–6 months. That's a solid investment.
+      </p>
+
+      <h2>The Bottom Line</h2>
+
+      <p>
+        AI is not magic. It's not going to transform your business overnight. But it will reclaim time and reduce errors in specific, measurable ways. If you have a clear bottleneck and the willingness to implement, it's worth exploring.
+      </p>
+
+      <p>
+        Don't wait for AI to be perfect. Don't wait for everyone to implement it. First-mover advantage is real in local markets. The BC business that optimizes first often owns their category.
+      </p>
+    </div>
+  </section>
+
+  <!-- Author -->
+  <section class="py-12 border-t border-neutral-200">
+    <div class="container max-w-3xl">
+      <div class="flex gap-6">
+        <div>
+          <p class="font-semibold text-neutral-900">NanaimoAI</p>
+          <p class="text-sm text-neutral-600">
+            AI consulting for Nanaimo and Vancouver Island businesses. We help you identify high-ROI automation opportunities and implement them.
+          </p>
+          <p class="text-sm text-primary mt-2">
+            <a href="/contact" class="hover:underline">Ready to explore AI for your business?</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Articles -->
+  <section class="py-20 bg-neutral-50">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Read Next</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <a href="/resources/10-tasks-ai-automate-this-month" class="block bg-white p-6 border border-neutral-200 rounded-lg hover:border-primary hover:shadow-lg transition-all">
+          <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-2">How-To</p>
+          <h3 class="text-xl font-semibold mb-2 text-neutral-900 no-underline">10 Tasks a Nanaimo Business Can Automate With AI This Month</h3>
+          <p class="text-neutral-600 text-sm">Practical, implementable automations you can start today.</p>
+        </a>
+
+        <a href="/resources/cost-implement-ai-small-business" class="block bg-white p-6 border border-neutral-200 rounded-lg hover:border-primary hover:shadow-lg transition-all">
+          <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-2">Pricing</p>
+          <h3 class="text-xl font-semibold mb-2 text-neutral-900 no-underline">How Much Does It Cost to Implement AI in a Small Business?</h3>
+          <p class="text-neutral-600 text-sm">Real 2026 pricing and ROI timelines.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="container text-center">
+      <h2 class="text-4xl font-bold mb-4">Ready to Apply This to Your Business?</h2>
+      <p class="text-xl text-neutral-600 mb-8">
+        Book a free audit. We'll identify your biggest opportunity and show you what's possible.
+      </p>
+      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+    </div>
+  </section>
+</Layout>

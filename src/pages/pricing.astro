@@ -1,0 +1,398 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Does AI Consulting Cost in BC? 2026 Pricing Guide",
+  "description": "Realistic AI implementation costs for small businesses in British Columbia",
+};
+---
+
+<Layout
+  title="AI Consulting & Implementation Costs in BC | 2026 Pricing Guide"
+  description="Realistic costs for AI implementation, automation, and consulting in British Columbia. Audit, pilot, and rollout pricing for small businesses."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Pricing Guide</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          What Does AI Implementation Cost in BC?
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          2026 pricing guide for small and medium businesses. No hidden fees. No percentage of future revenue. Just transparent, realistic costs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Overview -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-4">The Tldr</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="bg-blue-50 border border-blue-200 p-8 rounded-xl">
+          <p class="text-primary font-bold text-lg mb-2">Simple Automation</p>
+          <p class="text-4xl font-bold text-neutral-900 mb-2">$5–15K</p>
+          <p class="text-neutral-600">
+            Single workflow: forms, invoicing, basic chatbot. 2–4 weeks.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 p-8 rounded-xl">
+          <p class="text-primary font-bold text-lg mb-2">Mid-Range Project</p>
+          <p class="text-4xl font-bold text-neutral-900 mb-2">$15–35K</p>
+          <p class="text-neutral-600">
+            Multiple workflows: dispatch, CRM integration, chatbots. 6–8 weeks.
+          </p>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 p-8 rounded-xl">
+          <p class="text-primary font-bold text-lg mb-2">Full Overhaul</p>
+          <p class="text-4xl font-bold text-neutral-900 mb-2">$35–75K+</p>
+          <p class="text-neutral-600">
+            Company-wide automation, custom integrations. 12+ weeks.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-lg text-neutral-600 bg-neutral-50 p-6 rounded-lg">
+        <strong>Important:</strong> These are implementation costs, not ongoing fees (which are typically $200–1,000/month depending on support and monitoring).
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed Breakdown -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Detailed Pricing by Project Type</h2>
+
+      <div class="space-y-8">
+        <!-- Workflow Automation -->
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-bold mb-3 text-primary">Workflow Automation</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+            <div>
+              <p class="font-semibold text-neutral-900 mb-3">Simple (1 workflow)</p>
+              <p class="text-5xl font-bold text-primary mb-2">$5–10K</p>
+              <ul class="text-neutral-700 space-y-1">
+                <li>✓ Lead intake form → CRM</li>
+                <li>✓ Invoice automation</li>
+                <li>✓ Basic email notifications</li>
+                <li>Timeframe: 2–3 weeks</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-semibold text-neutral-900 mb-3">Complex (3–5 workflows)</p>
+              <p class="text-5xl font-bold text-primary mb-2">$15–30K</p>
+              <ul class="text-neutral-700 space-y-1">
+                <li>✓ Multiple integrations (CRM, billing, calendars)</li>
+                <li>✓ Custom logic and approval chains</li>
+                <li>✓ Reporting & analytics</li>
+                <li>Timeframe: 6–8 weeks</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-neutral-600 bg-neutral-50 p-4 rounded">
+            <strong>Common cost drivers:</strong> System integrations ($500–2K per integration), custom logic ($1K–5K), training and documentation ($1K–2K).
+          </p>
+        </div>
+
+        <!-- Chatbots -->
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-bold mb-3 text-primary">AI Chatbots</h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+            <div>
+              <p class="font-semibold text-neutral-900 mb-3">Basic (Single channel)</p>
+              <p class="text-5xl font-bold text-primary mb-2">$4–8K</p>
+              <ul class="text-neutral-700 space-y-1">
+                <li>✓ Website widget or Facebook</li>
+                <li>✓ FAQ + simple booking</li>
+                <li>✓ Basic escalation to humans</li>
+                <li>Timeframe: 2–3 weeks</li>
+              </ul>
+            </div>
+
+            <div>
+              <p class="font-semibold text-neutral-900 mb-3">Advanced (Multi-channel)</p>
+              <p class="text-5xl font-bold text-primary mb-2">$12–25K</p>
+              <ul class="text-neutral-700 space-y-1">
+                <li>✓ Website, Facebook, Google, WhatsApp</li>
+                <li>✓ Smart lead qualification</li>
+                <li>✓ CRM integration</li>
+                <li>Timeframe: 4–6 weeks</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="text-neutral-600 bg-neutral-50 p-4 rounded">
+            <strong>Ongoing costs:</strong> $200–500/month for hosting, support, and model updates. Scaling to high volume? Some platforms charge per conversation ($0.01–0.05 per message).
+          </p>
+        </div>
+
+        <!-- Dispatch & Scheduling -->
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-bold mb-3 text-primary">Dispatch & Scheduling (Trades)</h3>
+
+          <p class="font-semibold text-neutral-900 mb-3">Typical scope:</p>
+          <p class="text-5xl font-bold text-primary mb-6">$18–28K</p>
+
+          <ul class="text-neutral-700 space-y-2 mb-6">
+            <li>✓ Job matching to available technicians</li>
+            <li>✓ Route optimization</li>
+            <li>✓ Automated customer notifications</li>
+            <li>✓ Integration with existing dispatch software</li>
+            <li>✓ Real-time profitability tracking</li>
+          </ul>
+
+          <p class="text-neutral-600 bg-neutral-50 p-4 rounded">
+            <strong>Note:</strong> If you're replacing existing dispatch software entirely, expect $25–40K. If we're augmenting what you have, $18–28K. Savings kick in immediately: 2–3 additional jobs/week = $30–50K+ annual revenue.
+          </p>
+        </div>
+
+        <!-- Professional Services -->
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-bold mb-3 text-primary">Professional Services (Law, Accounting)</h3>
+
+          <p class="font-semibold text-neutral-900 mb-3">Typical scope:</p>
+          <p class="text-5xl font-bold text-primary mb-6">$20–40K</p>
+
+          <ul class="text-neutral-700 space-y-2 mb-6">
+            <li>✓ Contract review automation</li>
+            <li>✓ Client intake workflows</li>
+            <li>✓ Billable hour tracking</li>
+            <li>✓ Due diligence document summarization</li>
+            <li>✓ Compliance automation</li>
+          </ul>
+
+          <p class="text-neutral-600 bg-neutral-50 p-4 rounded">
+            <strong>ROI is fast:</strong> If AI frees 10 hours per lawyer per week, that's $20K/month in recovered billable time. Full payback in 1–2 months.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cost Components -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">What's Included in the Price?</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-neutral-900">Setup & Build (Included)</h3>
+          <ul class="space-y-3 text-neutral-700">
+            <li>✓ Initial consultation & audit (no charge)</li>
+            <li>✓ Workflow mapping and design</li>
+            <li>✓ System integration and configuration</li>
+            <li>✓ Testing and quality assurance</li>
+            <li>✓ Pilot implementation and iteration</li>
+            <li>✓ Team training and documentation</li>
+            <li>✓ 30-day post-launch support</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-neutral-900">Ongoing (Separate Charge)</h3>
+          <ul class="space-y-3 text-neutral-700">
+            <li>→ Monthly monitoring: $200–500/mo</li>
+            <li>→ Emergency support: $100/hour</li>
+            <li>→ Updates & improvements: Custom quotes</li>
+            <li>→ API/platform costs: Passed through at cost</li>
+            <li>→ Training new staff: $500–1,500</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="text-neutral-600 bg-neutral-50 p-6 rounded mt-8">
+        <strong>Our philosophy:</strong> We charge a fair, transparent implementation fee. We're not taking a percentage of your savings or future revenue. You own the system and can walk away anytime (though most clients stay because the ROI keeps flowing).
+      </p>
+    </div>
+  </section>
+
+  <!-- Payment Options -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Payment Terms & Options</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl text-center">
+          <h3 class="text-xl font-bold mb-4">50% Upfront</h3>
+          <p class="text-neutral-700 mb-4">50% at project start, 50% at launch. Standard for most projects.</p>
+          <p class="text-sm text-neutral-500">Best for: Projects under $20K</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl text-center">
+          <h3 class="text-xl font-bold mb-4">Milestone-Based</h3>
+          <p class="text-neutral-700 mb-4">Payment on completion of design, build, test, and launch phases.</p>
+          <p class="text-sm text-neutral-500">Best for: Projects $20–50K</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl text-center">
+          <h3 class="text-xl font-bold mb-4">Retainer + Project</h3>
+          <p class="text-neutral-700 mb-4">Monthly fee + project work. Blended for ongoing support.</p>
+          <p class="text-sm text-neutral-500">Best for: Ongoing partnership</p>
+        </div>
+      </div>
+
+      <p class="text-neutral-600 bg-neutral-50 p-6 rounded mt-8 text-center">
+        We don't take payment for work until it's done. You see deliverables before you pay. We're confident in our work.
+      </p>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Real Examples (Anonymized)</h2>
+
+      <div class="space-y-6">
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <div class="mb-4 pb-4 border-b border-neutral-300">
+            <p class="font-semibold text-neutral-900">Case 1: Small HVAC Contractor (8 staff)</p>
+            <p class="text-sm text-neutral-500">Nanaimo area</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Investment</p>
+              <p class="text-primary font-bold text-lg">$22K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Annual Benefit</p>
+              <p class="text-primary font-bold text-lg">$45–60K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Payback Period</p>
+              <p class="text-primary font-bold text-lg">4–5 months</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Solution</p>
+              <p class="text-primary font-bold text-lg">Dispatch + Invoicing</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <div class="mb-4 pb-4 border-b border-neutral-300">
+            <p class="font-semibold text-neutral-900">Case 2: 4-Person Law Firm</p>
+            <p class="text-sm text-neutral-500">Vancouver Island</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Investment</p>
+              <p class="text-primary font-bold text-lg">$25K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Annual Benefit</p>
+              <p class="text-primary font-bold text-lg">$80–120K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Payback Period</p>
+              <p class="text-primary font-bold text-lg">2–3 weeks</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Solution</p>
+              <p class="text-primary font-bold text-lg">Contract Review + Intake</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <div class="mb-4 pb-4 border-b border-neutral-300">
+            <p class="font-semibold text-neutral-900">Case 3: Real Estate Office (6 agents)</p>
+            <p class="text-sm text-neutral-500">Nanaimo area</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Investment</p>
+              <p class="text-primary font-bold text-lg">$12K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Annual Benefit</p>
+              <p class="text-primary font-bold text-lg">$25–40K</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Payback Period</p>
+              <p class="text-primary font-bold text-lg">3–4 months</p>
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900 text-sm mb-2">Solution</p>
+              <p class="text-primary font-bold text-lg">Lead Chatbot + Scheduling</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Common Pricing Questions</h2>
+
+      <div class="space-y-6 max-w-3xl">
+        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+          <summary class="font-semibold text-neutral-900">Why is AI implementation not cheaper?</summary>
+          <p class="text-neutral-600 mt-3">
+            Good question. Building AI that actually works in your business requires custom work: understanding your processes, integrating with your systems, training your team, and handling edge cases. We're not reselling off-the-shelf software. We're building custom automation that earns back its cost in 3–6 months. Compare the ROI to hiring a full-time admin ($50K+/year) and it's a bargain.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+          <summary class="font-semibold text-neutral-900">What if the project goes over budget?</summary>
+          <p class="text-neutral-600 mt-3">
+            We give fixed-price quotes after the audit. If scope changes mid-project (new requirements, integration needs), we tell you up front and get approval before proceeding. We don't surprise you with bills.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+          <summary class="font-semibold text-neutral-900">Can I do this more affordably?</summary>
+          <p class="text-neutral-600 mt-3">
+            Yes, if you're willing to learn no-code tools yourself (Zapier, Airtable, etc.). But that takes time, learning, and maintaining. We offer white-label done-for-you implementation. Pick the approach that makes sense for your bandwidth.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+          <summary class="font-semibold text-neutral-900">Is there a discount for multiple projects?</summary>
+          <p class="text-neutral-600 mt-3">
+            Yes. If you're planning 3+ projects, we offer 10–15% discounts and bundle training/support. Let's talk about your full roadmap.
+          </p>
+        </details>
+
+        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+          <summary class="font-semibold text-neutral-900">What's the minimum project size?</summary>
+          <p class="text-neutral-600 mt-3">
+            Our sweet spot is $10–50K. We can do smaller projects ($5K), but there's a coordination overhead. We'll let you know if your project is below our minimum.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-neutral-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-4xl font-bold mb-4 text-center">Get a Custom Quote</h2>
+        <p class="text-xl text-neutral-600 text-center mb-12">
+          Every business is different. Book a free audit and we'll give you a transparent, fixed-price estimate.
+        </p>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Layout>

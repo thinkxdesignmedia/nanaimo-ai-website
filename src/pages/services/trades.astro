@@ -1,0 +1,260 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI for Trades & Construction",
+  "description": "AI automation for construction, HVAC, plumbing, and trades businesses",
+};
+---
+
+<Layout
+  title="AI Automation for Trades & Construction | NanaimoAI"
+  description="Dispatch optimization, quote automation, and job site management for trades businesses. Book more jobs, reduce overhead."
+  schema={schema}
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">AI for Trades</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          Dispatch Smarter, Quote Faster, Book More Jobs
+        </h1>
+        <p class="text-xl text-neutral-600 mb-8">
+          AI handles scheduling, routing, and quotes. Your dispatch team focuses on customer relationships. Your technicians spend less time driving, more time billing.
+        </p>
+        <a href="#contact" class="btn-primary">Start Free Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Problem -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-4">The Overhead That's Eating Your Margins</h2>
+      <p class="text-lg text-neutral-600 mb-8">
+        Most trades businesses lose 5-8 hours per week to manual dispatch, scheduling, quote prep, and data entry. That's 0.2+ FTE of overhead. When your margins are already tight, that's money on the table.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-red-50 p-8 rounded-xl border border-red-200">
+          <h3 class="text-2xl font-semibold mb-4 text-red-900">Current Reality</h3>
+          <ul class="space-y-2 text-neutral-700">
+            <li>📞 Dispatch takes 2-3 calls to find available tech</li>
+            <li>📋 Quotes are typed from scratch every time</li>
+            <li>🛣️ Routes aren't optimized (wasted drive time)</li>
+            <li>📝 Admin manually updates three different systems</li>
+            <li>⏰ Scheduling conflicts happen, jobs get delayed</li>
+            <li>💰 You have no visibility into which jobs are profitable</li>
+          </ul>
+        </div>
+
+        <div class="bg-green-50 p-8 rounded-xl border border-green-200">
+          <h3 class="text-2xl font-semibold mb-4 text-green-900">With AI</h3>
+          <ul class="space-y-2 text-neutral-700">
+            <li>✓ Dispatch suggests best tech in seconds</li>
+            <li>✓ Quote templates + AI + one-click send</li>
+            <li>✓ Routes auto-optimized by geography + skills</li>
+            <li>✓ Job info syncs to all systems automatically</li>
+            <li>✓ Conflicts detected before they happen</li>
+            <li>✓ Real-time profitability dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Build -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">What AI Can Do for Your Trades Business</h2>
+
+      <div class="space-y-6">
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Smart Dispatch & Scheduling</h3>
+          <p class="text-neutral-600 mb-4">
+            AI matches jobs to technicians based on location, available time, required skills, and historical performance. Route suggestions minimize drive time. Conflicts are caught before schedules get messy.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 2-3 additional billable jobs per week</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Automated Quote Generation</h3>
+          <p class="text-neutral-600 mb-4">
+            Your standard quotes are generated in seconds from a template. AI fills in customer details, job specifics, and pricing. Sent instantly. No back-and-forth delays.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 4-6 hours per week + faster close rate</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Job Site Documentation</h3>
+          <p class="text-neutral-600 mb-4">
+            Techs snap photos on site. AI automatically organizes them, flags safety issues, and uploads to the right place. No manual file management.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 1-2 hours per week + better liability records</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Invoicing & Follow-Up</h3>
+          <p class="text-neutral-600 mb-4">
+            Invoices are created from job data and sent automatically. Late-payment reminders go out without you touching anything. Payment data syncs to accounting.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 3-4 hours per week + faster payment collection</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Customer Communication</h3>
+          <p class="text-neutral-600 mb-4">
+            Job confirmations, "on the way" updates, and completion notifications are sent automatically. Customers always know what's happening.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 2-3 hours per week + fewer customer support calls</p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Real-Time Profitability Tracking</h3>
+          <p class="text-neutral-600 mb-4">
+            Dashboard shows which jobs, customers, and techs are most profitable. Data-driven decisions on pricing, scheduling, and growth.
+          </p>
+          <p class="text-sm text-neutral-500">Typical gain: 5-10% margin improvement through better visibility</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- By Trade -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">By Trade Type</h2>
+
+      <div class="space-y-6">
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">HVAC, Plumbing, Electrical</h3>
+          <p class="text-neutral-600">
+            Emergency dispatch, maintenance scheduling, parts tracking, compliance documentation. AI finds the nearest available tech for emergency calls.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Construction & Carpentry</h3>
+          <p class="text-neutral-600">
+            Multi-day job scheduling, crew assignment, material ordering, site safety docs. AI prevents scheduling conflicts across job sites.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Landscaping & Snow Removal</h3>
+          <p class="text-neutral-600">
+            Route optimization (huge for this), seasonal scheduling, equipment tracking, customer preferences. AI minimizes dead time between jobs.
+          </p>
+        </div>
+
+        <div class="bg-neutral-50 p-8 rounded-xl">
+          <h3 class="text-2xl font-semibold mb-3">Appliance Repair</h3>
+          <p class="text-neutral-600">
+            Quick diagnostic intake, parts inventory management, customer callbacks. AI handles 80% of intake questions before dispatch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">The ROI You Can Expect</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="text-center">
+          <p class="text-5xl font-bold text-primary mb-2">5-8 hrs</p>
+          <p class="text-neutral-600">Saved per week</p>
+          <p class="text-sm text-neutral-500 mt-2">That's 250+ billable hours annually</p>
+        </div>
+        <div class="text-center">
+          <p class="text-5xl font-bold text-primary mb-2">2-3 jobs</p>
+          <p class="text-neutral-600">More bookings per week</p>
+          <p class="text-sm text-neutral-500 mt-2">From optimization + fewer scheduling conflicts</p>
+        </div>
+        <div class="text-center">
+          <p class="text-5xl font-bold text-primary mb-2">4-6 mo</p>
+          <p class="text-neutral-600">Payback period</p>
+          <p class="text-sm text-neutral-500 mt-2">Profit-positive from month 5</p>
+        </div>
+      </div>
+
+      <div class="bg-neutral-50 p-8 rounded-xl">
+        <h3 class="text-2xl font-semibold mb-4">Example: 12-Tech HVAC Company</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <p class="font-semibold text-neutral-900 mb-2">Current Costs</p>
+            <ul class="space-y-1 text-neutral-700">
+              <li>• 1 FTE dispatcher at $50K/year</li>
+              <li>• 2-3 hrs/week route inefficiency</li>
+              <li>• Lost jobs from scheduling conflicts</li>
+              <li>• Total overhead: ~$55-60K/year</li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-neutral-900 mb-2">With AI</p>
+            <ul class="space-y-1 text-neutral-700">
+              <li>• Dispatcher focus on customer relationships</li>
+              <li>• Route optimization saves tech time daily</li>
+              <li>• 2-3 additional jobs/week captured</li>
+              <li>• Extra revenue: $40-60K/year (conservative)</li>
+            </ul>
+          </div>
+        </div>
+        <p class="text-primary font-semibold mt-6">Cost: $18-25K implementation. Payback: 4-5 months. Year 2 benefit: $40-60K pure profit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Integration -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-4">Works With Your Existing Tools</h2>
+      <p class="text-lg text-neutral-600 mb-8">
+        We integrate with your current CRM, invoicing, QuickBooks, Google Calendar — whatever you're already using. No rip-and-replace.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="text-center">
+          <p class="font-semibold text-neutral-900">Dispatch Software</p>
+          <p class="text-sm text-neutral-600 mt-1">ServiceTitan, Housecall Pro, Jobber</p>
+        </div>
+        <div class="text-center">
+          <p class="font-semibold text-neutral-900">CRM</p>
+          <p class="text-sm text-neutral-600 mt-1">Zoho, HubSpot, Pipedrive</p>
+        </div>
+        <div class="text-center">
+          <p class="font-semibold text-neutral-900">Accounting</p>
+          <p class="text-sm text-neutral-600 mt-1">QuickBooks, FreshBooks, Xero</p>
+        </div>
+        <div class="text-center">
+          <p class="font-semibold text-neutral-900">Calendar & Maps</p>
+          <p class="text-sm text-neutral-600 mt-1">Google Calendar, Apple Maps</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="py-20 bg-neutral-50">
+    <div class="container">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-4xl font-bold mb-4 text-center">Ready to Dispatch Smarter and Book More Jobs?</h2>
+        <p class="text-xl text-neutral-600 text-center mb-12">
+          Book a free consultation. We'll review your current dispatch process and show you exactly where AI can save time and money.
+        </p>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Layout>

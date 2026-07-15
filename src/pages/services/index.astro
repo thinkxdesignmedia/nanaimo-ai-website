@@ -1,0 +1,134 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const services = [
+  { title: 'AI Workflow Automation', href: '/services/automation', desc: 'Automate manual processes and data entry' },
+  { title: 'AI Chatbots & Customer Service', href: '/services/chatbots', desc: '24/7 customer support automation' },
+  { title: 'AI for Trades & Construction', href: '/services/trades', desc: 'Dispatch, scheduling, and quote automation' },
+  { title: 'Professional Services (Law, Accounting, Real Estate)', href: '/services/professional-services', desc: 'Contract review, due diligence, client intake' },
+  { title: 'AI for Retail & Restaurants', href: '/services/retail', desc: 'Inventory, staffing, and customer engagement' },
+  { title: 'AI Training & Workshops', href: '/services/training', desc: 'Upskill your team on AI tools and automation' },
+];
+---
+
+<Layout
+  title="AI Services for Nanaimo Businesses | NanaimoAI"
+  description="Custom AI consulting and automation services designed for Nanaimo and Vancouver Island businesses. From chatbots to workflow automation."
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Services</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          Custom AI Solutions Built for Your Business
+        </h1>
+        <p class="text-xl text-neutral-600">
+          From workflow automation to customer service chatbots, we design AI that delivers measurable ROI for Nanaimo and Vancouver Island businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">What We Offer</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        {services.map(service => (
+          <a href={service.href} class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+            <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">{service.title}</h3>
+            <p class="text-neutral-600 mb-4">{service.desc}</p>
+            <p class="text-primary font-semibold no-underline">Learn more →</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Our Approach</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+            1
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Free Audit</h3>
+          <p class="text-neutral-600">We review your operations and identify AI opportunities</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+            2
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Custom Design</h3>
+          <p class="text-neutral-600">We build a solution tailored to your specific workflow</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+            3
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Pilot & Test</h3>
+          <p class="text-neutral-600">We implement on a test basis and iterate with your team</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
+            4
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Scale & Support</h3>
+          <p class="text-neutral-600">We roll out across your team and provide ongoing support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="py-20">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12">Why Choose NanaimoAI</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Local Expertise</h3>
+          <p class="text-neutral-600">
+            We work with Nanaimo and Vancouver Island businesses specifically. We understand your market, your challenges, and your growth potential.
+          </p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Results First</h3>
+          <p class="text-neutral-600">
+            We don't sell hype. Every AI implementation is measured by time saved or revenue gained. If it doesn't deliver, we adjust or stop.
+          </p>
+        </div>
+
+        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+          <h3 class="text-xl font-semibold mb-3">Transparency</h3>
+          <p class="text-neutral-600">
+            Fixed pricing, realistic timelines, and honest conversations about what's possible. No vendor lock-in, no surprise costs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-neutral-50">
+    <div class="container text-center">
+      <h2 class="text-4xl font-bold mb-4">Ready to Explore Your AI Potential?</h2>
+      <p class="text-xl text-neutral-600 mb-8">Book a free 30-minute audit. No obligation, no sales pressure.</p>
+      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+    </div>
+  </section>
+</Layout>

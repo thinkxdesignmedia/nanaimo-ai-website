@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<Layout
+  title="Contact NanaimoAI | Free AI Audit for Your Business"
+  description="Schedule a free AI audit for your Nanaimo business. No obligation. We'll review your operations and send you a custom roadmap."
+>
+  <!-- Hero -->
+  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+    <div class="container">
+      <nav class="mb-8">
+        <a href="/" class="text-primary hover:underline">Home</a>
+        <span class="text-neutral-500 mx-2">/</span>
+        <span class="text-neutral-700">Contact</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
+          Let's Talk About Your AI Potential
+        </h1>
+        <p class="text-xl text-neutral-600">
+          A free 30-minute audit will show you exactly where AI can save time and money in your business.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Column -->
+  <section class="py-20">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div>
+          <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
+
+          <div class="space-y-8">
+            <div>
+              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Phone</p>
+              <a href="tel:{{PHONE}}" class="text-2xl font-semibold text-primary no-underline hover:underline">
+                {{PHONE}}
+              </a>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Email</p>
+              <a href="mailto:{{EMAIL}}" class="text-2xl font-semibold text-primary no-underline hover:underline">
+                {{EMAIL}}
+              </a>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Service Area</p>
+              <p class="text-lg text-neutral-700">
+                Nanaimo and Vancouver Island, BC
+              </p>
+              <p class="text-sm text-neutral-600 mt-2">
+                We primarily serve Nanaimo and mid-Vancouver Island area. Remote consultation available for other BC locations.
+              </p>
+            </div>
+
+            <div>
+              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Response Time</p>
+              <p class="text-neutral-700">
+                We typically respond within 2 hours during business hours (9am–6pm PT, Mon–Fri).
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-12 p-6 bg-neutral-50 rounded-lg">
+            <h3 class="font-semibold text-neutral-900 mb-2">What to Expect</h3>
+            <ol class="space-y-2 text-neutral-700 text-sm">
+              <li><span class="font-semibold">1.</span> You'll hear from us within 2 hours</li>
+              <li><span class="font-semibold">2.</span> We'll schedule a 30-minute call at your convenience</li>
+              <li><span class="font-semibold">3.</span> We'll ask about your biggest operational bottleneck</li>
+              <li><span class="font-semibold">4.</span> Within 2 business days, you'll get a custom roadmap</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div>
+          <h2 class="text-3xl font-bold mb-8">Free AI Audit</h2>
+          <p class="text-lg text-neutral-600 mb-8">
+            Tell us about your business and your biggest time-waster. We'll send you a tailored roadmap with specific next steps.
+          </p>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-20 bg-white">
+    <div class="container">
+      <h2 class="text-4xl font-bold mb-12 text-center">The Audit Process</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="inline-block w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
+            1
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Consultation Call</h3>
+          <p class="text-sm text-neutral-600">30 minutes on the phone or video. You share your challenges, we ask smart questions.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
+            2
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Custom Roadmap</h3>
+          <p class="text-sm text-neutral-600">Within 48 hours, you get a written roadmap showing exactly what AI can do for you.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
+            3
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">Cost & Timeline</h3>
+          <p class="text-sm text-neutral-600">Fixed price estimate. You know exactly what you're investing before we start.</p>
+        </div>
+
+        <div class="text-center">
+          <div class="inline-block w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center text-lg font-bold mb-4">
+            4
+          </div>
+          <h3 class="font-semibold text-neutral-900 mb-2">No Pressure</h3>
+          <p class="text-sm text-neutral-600">No obligation. If you want to move forward, great. If not, you still have the roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="py-16 bg-neutral-50 border-y border-neutral-200">
+    <div class="container text-center">
+      <p class="text-neutral-600 mb-4">
+        <strong>Trusted by businesses across Nanaimo and Vancouver Island.</strong>
+      </p>
+      <p class="text-sm text-neutral-500">
+        Construction, trades, real estate, law, accounting, retail, and small manufacturing.
+      </p>
+    </div>
+  </section>
+</Layout>

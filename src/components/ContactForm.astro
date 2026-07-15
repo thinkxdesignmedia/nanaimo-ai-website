@@ -1,0 +1,81 @@
+---
+// This form will be handled by a Cloudflare Pages Function
+---
+
+<form method="POST" action="/api/contact" class="max-w-2xl mx-auto">
+  <div class="mb-6">
+    <label for="name" class="block text-sm font-semibold text-neutral-900 mb-2">
+      Your Name
+    </label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      required
+      class="form-input"
+      placeholder="John Smith"
+    />
+  </div>
+
+  <div class="mb-6">
+    <label for="email" class="block text-sm font-semibold text-neutral-900 mb-2">
+      Email Address
+    </label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      required
+      class="form-input"
+      placeholder="john@example.com"
+    />
+  </div>
+
+  <div class="mb-6">
+    <label for="business" class="block text-sm font-semibold text-neutral-900 mb-2">
+      Business Name
+    </label>
+    <input
+      type="text"
+      id="business"
+      name="business"
+      class="form-input"
+      placeholder="Your Business"
+    />
+  </div>
+
+  <div class="mb-6">
+    <label for="biggest-timewaster" class="block text-sm font-semibold text-neutral-900 mb-2">
+      What's your biggest time-waster right now?
+    </label>
+    <textarea
+      id="biggest-timewaster"
+      name="biggest-timewaster"
+      required
+      rows="5"
+      class="form-input"
+      placeholder="Tell us about the work that's eating up your team's time..."
+    ></textarea>
+  </div>
+
+  <div class="mb-6">
+    <label for="phone" class="block text-sm font-semibold text-neutral-900 mb-2">
+      Phone (Optional)
+    </label>
+    <input
+      type="tel"
+      id="phone"
+      name="phone"
+      class="form-input"
+      placeholder="(250) 555-0123"
+    />
+  </div>
+
+  <button type="submit" class="btn-primary w-full">
+    Request Free AI Audit
+  </button>
+
+  <p class="text-xs text-neutral-500 text-center mt-4">
+    We'll review your operation and send you a tailored 3-step roadmap within 2 business days.
+  </p>
+</form>
