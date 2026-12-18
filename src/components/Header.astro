@@ -4,36 +4,48 @@ const menuItems = [
   { label: 'Resources', href: '/resources/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'FAQ', href: '/faq/' },
 ];
 ---
 
-<header class="sticky top-0 z-50 bg-white border-b border-neutral-200">
-  <nav class="container flex items-center justify-between py-4">
-    <a href="/" class="text-2xl font-bold text-primary no-underline">
+<header class="sticky top-0 z-50 border-b border-neutral-200/70 bg-white/80 backdrop-blur-md">
+  <nav class="container flex h-16 items-center justify-between" aria-label="Main">
+    <a href="/" class="flex items-center gap-2 text-lg font-bold text-neutral-900 no-underline">
+      <span class="inline-block h-7 w-7 rounded-lg bg-primary" aria-hidden="true"></span>
       NanaimoAI
     </a>
 
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden items-center gap-7 md:flex">
       {menuItems.map((item) => (
-        <a
-          href={item.href}
-          class="text-neutral-700 hover:text-primary transition-colors font-medium no-underline"
-        >
+        <a href={item.href} class="text-sm font-medium text-neutral-600 no-underline hover:text-neutral-900 transition-colors">
           {item.label}
         </a>
       ))}
     </div>
 
-    <a href="/contact" class="btn-primary hidden md:inline-block">
-      Book Free Audit
-    </a>
+    <div class="flex items-center gap-3">
+      <a href="/contact/" class="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">Book Free Audit</a>
 
-    <!-- Mobile menu toggle (placeholder for interactivity) -->
-    <button class="md:hidden text-neutral-700">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
+      <details class="group md:hidden">
+        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100" aria-label="Open menu">
+          <svg class="h-6 w-6 group-open:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="hidden h-6 w-6 group-open:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </summary>
+        <div class="absolute inset-x-0 top-16 border-b border-neutral-200 bg-white shadow-card">
+          <div class="container flex flex-col py-4">
+            {menuItems.map((item) => (
+              <a href={item.href} class="rounded-lg px-3 py-3 text-base font-medium text-neutral-800 no-underline hover:bg-neutral-100">
+                {item.label}
+              </a>
+            ))}
+            <a href="/contact/" class="btn-primary mt-3">Book Free Audit</a>
+          </div>
+        </div>
+      </details>
+    </div>
   </nav>
 </header>

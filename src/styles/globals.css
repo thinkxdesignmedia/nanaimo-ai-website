@@ -2,70 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-800 antialiased;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-neutral-900 font-bold;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1 { @apply text-4xl md:text-6xl leading-[1.05] mb-6; }
+  h2 { @apply text-3xl md:text-4xl leading-tight mb-4 mt-8; }
+  h3 { @apply text-xl md:text-2xl font-semibold leading-snug mb-3 mt-6; }
+  h4 { @apply text-lg font-semibold mb-2 mt-4; }
+
+  p { @apply mb-4 text-neutral-600; }
+
+  a {
+    @apply text-primary underline-offset-4 transition-colors;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-neutral-50 rounded-sm;
+  }
+
+  ::selection {
+    @apply bg-primary-soft text-neutral-900;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer components {
+  .container {
+    @apply max-w-6xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #262626;
-  background-color: #fafafa;
-}
+  .section {
+    @apply py-20 md:py-28;
+  }
 
-h1 {
-  @apply text-5xl font-bold tracking-tight mb-6;
-}
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary mb-4;
+  }
 
-h2 {
-  @apply text-3xl font-bold tracking-tight mb-4 mt-8;
-}
+  .lead {
+    @apply text-lg md:text-xl text-neutral-600 leading-relaxed;
+  }
 
-h3 {
-  @apply text-2xl font-semibold tracking-tight mb-3 mt-6;
-}
+  .hero-bg {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(67, 56, 202, 0.14), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 10%, rgba(13, 148, 136, 0.10), transparent 60%),
+      linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
 
-h4 {
-  @apply text-xl font-semibold tracking-tight mb-2 mt-4;
-}
+  .card {
+    @apply bg-white rounded-2xl border border-neutral-200 shadow-card p-6 md:p-8;
+  }
 
-p {
-  @apply mb-4 text-neutral-700;
-}
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lift hover:border-primary/30;
+  }
 
-a {
-  @apply text-primary hover:underline transition-colors;
-}
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-semibold shadow-sm no-underline hover:bg-indigo-800 active:scale-[0.98] transition duration-150;
+  }
 
-button {
-  @apply transition-colors;
-}
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-neutral-900 font-semibold border border-neutral-300 no-underline hover:border-neutral-400 hover:bg-neutral-50 transition duration-150;
+  }
 
-.container {
-  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
-}
+  .cta-section {
+    @apply rounded-3xl bg-ink text-white px-6 py-16 md:px-16 text-center shadow-lift;
+  }
 
-.btn-primary {
-  @apply inline-block px-6 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors;
-}
-
-.btn-secondary {
-  @apply inline-block px-6 py-3 bg-neutral-200 text-neutral-900 font-semibold rounded-lg hover:bg-neutral-300 transition-colors;
-}
-
-.cta-section {
-  @apply py-16 bg-primary text-white rounded-xl;
-}
-
-.form-input {
-  @apply w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  .form-input {
+    @apply w-full px-4 py-3 bg-white rounded-xl border border-neutral-300 text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+  }
 }
 
 /* Long-form post body. No typography plugin, so the rules live here. */
@@ -79,3 +100,8 @@ button {
 .post-body blockquote { @apply border-l-4 border-primary pl-5 italic text-neutral-700 my-6; }
 .post-body table { @apply w-full text-left my-6 border-collapse text-base; }
 .post-body th, .post-body td { @apply border-b border-neutral-200 py-2 pr-4 align-top; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

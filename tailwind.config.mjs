@@ -1,44 +1,41 @@
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
       colors: {
-        primary: '#1e40af',
-        accent: '#0ea5e9',
+        // Indigo-700 keeps white text above WCAG AA. Teal is decorative only.
+        primary: '#4338ca',
+        'primary-soft': '#eef2ff',
+        accent: '#0d9488',
+        ink: '#0b1220',
         neutral: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#e5e5e5',
-          300: '#d4d4d4',
-          400: '#a3a3a3',
-          500: '#737373',
-          600: '#525252',
-          700: '#404040',
-          800: '#262626',
-          900: '#171717',
-        }
+          50: '#f8fafc',
+          100: '#f1f5f9',
+          200: '#e2e8f0',
+          300: '#cbd5e1',
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
+        },
       },
       fontFamily: {
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
-      fontSize: {
-        xs: ['12px', { lineHeight: '16px' }],
-        sm: ['14px', { lineHeight: '20px' }],
-        base: ['16px', { lineHeight: '24px' }],
-        lg: ['18px', { lineHeight: '28px' }],
-        xl: ['20px', { lineHeight: '28px' }],
-        '2xl': ['24px', { lineHeight: '32px' }],
-        '3xl': ['30px', { lineHeight: '36px' }],
-        '4xl': ['36px', { lineHeight: '40px' }],
-        '5xl': ['48px', { lineHeight: '52px' }],
+      boxShadow: {
+        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12)',
+        lift: '0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 40px -16px rgba(67, 56, 202, 0.25)',
       },
       spacing: {
-        '18': '4.5rem',
-        '20': '5rem',
-        '22': '5.5rem',
-        '24': '6rem',
-      }
-    }
+        18: '4.5rem',
+        20: '5rem',
+        22: '5.5rem',
+        24: '6rem',
+      },
+    },
   },
   plugins: [],
 };

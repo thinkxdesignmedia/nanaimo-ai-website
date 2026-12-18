@@ -2,9 +2,11 @@
 // Posts to the Cloudflare Pages Function at functions/api/contact.js.
 // Replace [YOUR_TURNSTILE_SITE_KEY] with the public site key from the Turnstile dashboard.
 const TURNSTILE_SITE_KEY = '[YOUR_TURNSTILE_SITE_KEY]';
+// Only load the widget once a real key is set, so the placeholder doesn't throw in the browser.
+const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
 ---
 
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{hasTurnstile && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <form id="contact-form" method="POST" action="/api/contact" class="max-w-2xl mx-auto" novalidate>
   <div class="mb-6">
@@ -49,7 +51,7 @@ const TURNSTILE_SITE_KEY = '[YOUR_TURNSTILE_SITE_KEY]';
   </div>
 
   <div class="mb-6">
-    <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light"></div>
+    {hasTurnstile && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light"></div>}
   </div>
 
   <button type="submit" id="contact-submit" class="btn-primary w-full">
