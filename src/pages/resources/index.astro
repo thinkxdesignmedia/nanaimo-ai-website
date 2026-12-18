@@ -5,6 +5,7 @@ const articles = [
   {
     title: "AI for Small Business in BC: A Plain-English Starting Guide",
     slug: "ai-for-small-business-bc",
+    published: true,
     excerpt: "What AI actually does. Which tasks to automate first. How to know if you're ready. Everything a skeptical BC business owner needs to know.",
     date: "2026-01-15",
     category: "Getting Started"
@@ -12,6 +13,7 @@ const articles = [
   {
     title: "10 Tasks a Nanaimo Business Can Automate With AI This Month",
     slug: "10-tasks-ai-automate-this-month",
+    published: false,
     excerpt: "Practical, implementable automations you can start today. Lead intake. Invoice generation. Customer follow-ups. Dispatch. Here's what actually works.",
     date: "2026-01-20",
     category: "How-To"
@@ -19,6 +21,7 @@ const articles = [
   {
     title: "AI Chatbots for Trades Businesses: Do They Actually Book Jobs?",
     slug: "ai-chatbots-trades-booking",
+    published: false,
     excerpt: "Honest assessment of chatbot ROI for construction, HVAC, plumbing. What works. What doesn't. Real data from real deployments.",
     date: "2026-01-25",
     category: "Trades"
@@ -26,6 +29,7 @@ const articles = [
   {
     title: "ChatGPT vs Claude vs Gemini for Business Use: Honest Comparison",
     slug: "chatgpt-claude-gemini-business",
+    published: false,
     excerpt: "Which AI model actually works best for your business? Speed, cost, accuracy, and trustworthiness compared head-to-head.",
     date: "2026-02-01",
     category: "Tools"
@@ -33,6 +37,7 @@ const articles = [
   {
     title: "How Much Does It Cost to Implement AI in a Small Business?",
     slug: "cost-implement-ai-small-business",
+    published: false,
     excerpt: "Real 2026 pricing. Automation costs. Chatbot costs. What's included. What's not. How fast you recoup the investment.",
     date: "2026-02-05",
     category: "Pricing"
@@ -40,6 +45,7 @@ const articles = [
   {
     title: "AI and PIPA: What BC Businesses Need to Know About Privacy",
     slug: "ai-pipa-privacy-bc",
+    published: false,
     excerpt: "PIPA compliance for AI implementations. Data storage. Model training. When you need legal review. What's actually required.",
     date: "2026-02-10",
     category: "Legal"
@@ -47,6 +53,7 @@ const articles = [
   {
     title: "Will AI Replace Bookkeepers, Dispatchers, and Admin Staff? What's Realistic",
     slug: "ai-replace-staff-realistic",
+    published: false,
     excerpt: "Honest answer: No. But it will change every job. Here's what actually happens when you implement AI. How roles evolve. Why people stay happier.",
     date: "2026-02-15",
     category: "Trends"
@@ -54,6 +61,7 @@ const articles = [
   {
     title: "5 Signs Your Business Is Wasting Money on Manual Work AI Could Do",
     slug: "5-signs-wasting-money-manual-work",
+    published: false,
     excerpt: "If you see these patterns, you have low-hanging fruit. Identify where AI will save the most money and time fastest.",
     date: "2026-02-20",
     category: "Diagnosis"
@@ -90,7 +98,7 @@ const articles = [
     <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {articles.map((article) => (
-          <a href={`/resources/${article.slug}`} class="block bg-white p-8 border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <a href={article.published ? `/resources/${article.slug}/` : undefined} aria-disabled={article.published ? undefined : "true"} class={article.published ? "block bg-white p-8 border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all" : "block bg-white p-8 border border-dashed border-neutral-200 rounded-xl opacity-70 cursor-default"}>
             <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-2">
               {article.category}
             </p>
@@ -101,7 +109,7 @@ const articles = [
               {article.excerpt}
             </p>
             <p class="text-xs text-neutral-500">
-              {new Date(article.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+              {article.published ? new Date(article.date).toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' }) : 'Coming soon'}
             </p>
           </a>
         ))}
@@ -116,7 +124,7 @@ const articles = [
       <p class="text-xl text-neutral-600 mb-8">
         These guides are free. Real consulting is personalized. Book a free audit to discuss your specific situation.
       </p>
-      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+      <a href="/contact/" class="btn-primary">Schedule Your Audit</a>
     </div>
   </section>
 </Layout>

@@ -4,16 +4,20 @@ import ContactForm from '../../components/ContactForm.astro';
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "NanaimoAI - Parksville & Oceanside",
-  "areaServed": "Parksville, Qualicum Beach, Oceanside, BC",
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]"
+  "@type": "Service",
+  "name": "AI consulting and automation in Parksville and Qualicum Beach",
+  "serviceType": "AI consulting",
+  "provider": { "@id": "https://nanaimoai.com/#organization" },
+  "areaServed": [
+    { "@type": "City", "name": "Parksville" },
+    { "@type": "City", "name": "Qualicum Beach" },
+    { "@type": "Place", "name": "Oceanside, Vancouver Island" }
+  ]
 };
 ---
 
 <Layout
-  title="AI Automation for Parksville, Qualicum Beach & Oceanside | NanaimoAI"
+  title="AI Automation in Parksville & Qualicum Beach | NanaimoAI"
   description="AI consulting and automation for businesses on Vancouver Island's Oceanside. Workflow automation, chatbots, and scheduling optimization."
   schema={schema}
 >

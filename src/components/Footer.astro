@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 const currentYear = new Date().getFullYear();
 ---
 
@@ -15,10 +16,10 @@ const currentYear = new Date().getFullYear();
       <div>
         <h5 class="text-white font-semibold mb-4">Services</h5>
         <ul class="space-y-2 text-sm">
-          <li><a href="/services/automation" class="text-neutral-400 hover:text-white no-underline">AI Automation</a></li>
-          <li><a href="/services/chatbots" class="text-neutral-400 hover:text-white no-underline">AI Chatbots</a></li>
-          <li><a href="/services/trades" class="text-neutral-400 hover:text-white no-underline">AI for Trades</a></li>
-          <li><a href="/services/professional-services" class="text-neutral-400 hover:text-white no-underline">Professional Services</a></li>
+          <li><a href="/services/automation/" class="text-neutral-400 hover:text-white no-underline">AI Automation</a></li>
+          <li><a href="/services/chatbots/" class="text-neutral-400 hover:text-white no-underline">AI Chatbots</a></li>
+          <li><a href="/services/trades/" class="text-neutral-400 hover:text-white no-underline">AI for Trades</a></li>
+          <li><a href="/services/professional-services/" class="text-neutral-400 hover:text-white no-underline">Professional Services</a></li>
         </ul>
       </div>
 
@@ -29,27 +30,28 @@ const currentYear = new Date().getFullYear();
           <li><a href="/pricing/" class="text-neutral-400 hover:text-white no-underline">Pricing Guide</a></li>
           <li><a href="/faq/" class="text-neutral-400 hover:text-white no-underline">FAQ</a></li>
           <li><a href="/about/" class="text-neutral-400 hover:text-white no-underline">About</a></li>
+          <li><a href="/case-studies/dispatch-automation/" class="text-neutral-400 hover:text-white no-underline">Example project</a></li>
         </ul>
       </div>
 
       <div>
         <h5 class="text-white font-semibold mb-4">Contact</h5>
         <p class="text-sm text-neutral-400">
-          [YOUR_PHONE]<br />
-          [YOUR_EMAIL]
+          {siteConfig.phone && (<><a href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`} class="text-neutral-400 hover:text-white no-underline">{siteConfig.phone}</a><br /></>)}
+          <a href={`mailto:${siteConfig.email}`} class="text-neutral-400 hover:text-white no-underline">{siteConfig.email}</a>
         </p>
         <p class="text-xs text-neutral-500 mt-4">
-          Nanaimo & Vancouver Island, BC
+          Serving <a href="/locations/nanaimo/" class="text-neutral-400 hover:text-white">Nanaimo</a>, <a href="/locations/parksville/" class="text-neutral-400 hover:text-white">Parksville and Qualicum Beach</a> and central Vancouver Island, BC
         </p>
       </div>
     </div>
 
     <div class="border-t border-neutral-800 pt-8">
       <div class="flex flex-col md:flex-row justify-between items-center text-xs text-neutral-500">
-        <p>&copy; {currentYear} NanaimoAI. All rights reserved.</p>
+        <p>&copy; {currentYear} NanaimoAI. All rights reserved. Website by <a href={siteConfig.partnerUrl} class="text-neutral-400 hover:text-white">{siteConfig.partnerName}</a>.</p>
         <div class="flex gap-6 mt-4 md:mt-0">
-          <a href="/privacy" class="hover:text-neutral-300 no-underline">Privacy Policy</a>
-          <a href="/terms" class="hover:text-neutral-300 no-underline">Terms of Service</a>
+          <a href="/privacy/" class="hover:text-neutral-300 no-underline">Privacy Policy</a>
+          <a href="/terms/" class="hover:text-neutral-300 no-underline">Terms of Service</a>
         </div>
       </div>
     </div>

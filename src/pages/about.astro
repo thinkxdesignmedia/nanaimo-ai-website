@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -134,9 +135,9 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="text-4xl font-bold mb-12">The People Behind It</h2>
 
       <div class="bg-white p-8 border border-neutral-200 rounded-xl max-w-2xl">
-        <h3 class="text-2xl font-semibold mb-3">[YOUR_BUSINESS_NAME]</h3>
+        <h3 class="text-2xl font-semibold mb-3">{siteConfig.businessName}</h3>
         <p class="text-neutral-600 mb-4">
-          [YOUR_BUSINESS_NAME] is an AI consulting practice focused on helping Nanaimo and Vancouver Island businesses implement automation that actually works.
+          {siteConfig.businessName} is an AI consulting practice focused on helping Nanaimo and Vancouver Island businesses implement automation that actually works.
         </p>
         <p class="text-neutral-600 mb-4">
           We've worked with contractors, law firms, real estate offices, accounting practices, retail shops, and small manufacturers—all within the local region.
@@ -159,7 +160,7 @@ import Layout from '../layouts/Layout.astro';
       <p class="text-xl text-neutral-600 mb-8">
         If you believe in clear communication, measurement, and real ROI, let's talk.
       </p>
-      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+      <a href="/contact/" class="btn-primary">Schedule Your Audit</a>
     </div>
   </section>
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
 ---
@@ -36,17 +37,19 @@ import ContactForm from '../components/ContactForm.astro';
           <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
 
           <div class="space-y-8">
-            <div>
-              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Phone</p>
-              <a href="tel:[YOUR_PHONE]" class="text-2xl font-semibold text-primary no-underline hover:underline">
-                [YOUR_PHONE]
-              </a>
-            </div>
+            {siteConfig.phone && (
+              <div>
+                <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Phone</p>
+                <a href={`tel:${siteConfig.phone.replace(/[^0-9+]/g, '')}`} class="text-2xl font-semibold text-primary no-underline hover:underline">
+                  {siteConfig.phone}
+                </a>
+              </div>
+            )}
 
             <div>
               <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Email</p>
-              <a href="mailto:[YOUR_EMAIL]" class="text-2xl font-semibold text-primary no-underline hover:underline">
-                [YOUR_EMAIL]
+              <a href={`mailto:${siteConfig.email}`} class="text-2xl font-semibold text-primary no-underline hover:underline">
+                {siteConfig.email}
               </a>
             </div>
 

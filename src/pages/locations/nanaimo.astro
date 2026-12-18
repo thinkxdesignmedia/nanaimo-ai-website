@@ -4,21 +4,19 @@ import ContactForm from '../../components/ContactForm.astro';
 
 const schema = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "NanaimoAI",
-  "areaServed": "Nanaimo, BC",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Nanaimo",
-    "addressRegion": "BC"
-  },
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]"
+  "@type": "Service",
+  "name": "AI consulting and automation in Nanaimo",
+  "serviceType": "AI consulting",
+  "provider": { "@id": "https://nanaimoai.com/#organization" },
+  "areaServed": [
+    { "@type": "City", "name": "Nanaimo" },
+    { "@type": "City", "name": "Lantzville" }
+  ]
 };
 ---
 
 <Layout
-  title="AI Consulting & Automation Services in Nanaimo, BC | NanaimoAI"
+  title="AI Services in Nanaimo, BC for Local Businesses | NanaimoAI"
   description="AI automation for Nanaimo businesses. Workflow automation, chatbots, dispatch optimization. Cut costs and save time."
   schema={schema}
 >
@@ -82,25 +80,25 @@ const schema = {
       <h2 class="text-4xl font-bold mb-12">We Work With Nanaimo's Key Industries</h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <a href="/services/trades" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/trades/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Trades & Construction</h3>
           <p class="text-neutral-600 mb-4">Dispatch optimization, quote automation, job site management. Book more jobs without adding headcount.</p>
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/professional-services" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/professional-services/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Professional Services</h3>
           <p class="text-neutral-600 mb-4">Law firms, accounting practices, real estate. Cut admin, bill more hours, serve more clients.</p>
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/chatbots" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/chatbots/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Customer Service</h3>
           <p class="text-neutral-600 mb-4">AI chatbots answer questions 24/7, qualify leads, book appointments. Your team handles the complex stuff.</p>
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/automation" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/automation/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">Workflow Automation</h3>
           <p class="text-neutral-600 mb-4">Data entry, approvals, handoffs. Automate the repetitive work your team hates.</p>
           <p class="text-primary font-semibold no-underline">Learn more →</p>

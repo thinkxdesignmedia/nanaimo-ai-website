@@ -5,17 +5,16 @@ import ContactForm from '../../components/ContactForm.astro';
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
+  "serviceType": "Business Process Automation",
   "name": "AI Workflow Automation",
   "description": "Automate manual workflows, data entry, and operational processes for Nanaimo businesses",
-  "provider": {
-    "@type": "LocalBusiness",
-    "name": "NanaimoAI",
-    "areaServed": "Nanaimo, Vancouver Island, BC"
-  },
-  "areaServed": {
-    "@type": "City",
-    "name": "Nanaimo"
-  }
+  "provider": { "@id": "https://nanaimoai.com/#organization" },
+  "areaServed": [
+    { "@type": "City", "name": "Nanaimo" },
+    { "@type": "City", "name": "Parksville" },
+    { "@type": "City", "name": "Qualicum Beach" },
+    { "@type": "AdministrativeArea", "name": "Vancouver Island" }
+  ]
 };
 ---
 

@@ -2,35 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
 
+const faqs = [
+  { q: 'Will AI replace my staff?', a: 'No. AI handles repetitive tasks like data entry, scheduling and follow-ups so your team can spend time on work that needs judgment.' },
+  { q: 'How much does AI consulting cost in Nanaimo?', a: 'It depends on scope. A single automation is usually the smallest project, and a full workflow overhaul with training costs more. The pricing guide on this site lists realistic BC ranges.' },
+  { q: 'What if it does not work?', a: 'Work starts with a small, low-risk pilot. If the pilot does not save measurable time or money, it gets adjusted or stopped before any full rollout.' },
+  { q: 'What about privacy and data security?', a: 'Projects are designed around BC privacy law (PIPA), and client data is never sold or used to train public AI models.' },
+];
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "NanaimoAI",
-  "description": "AI consulting and automation services for Nanaimo and Vancouver Island businesses",
-  "url": "https://nanaimoai.com",
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]",
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "Nanaimo"
-    },
-    {
-      "@type": "Region",
-      "name": "Vancouver Island"
-    },
-    {
-      "@type": "State",
-      "name": "British Columbia"
-    }
-  ],
-  "priceRange": "$$$"
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
 };
 ---
 
 <Layout
-  title="AI Consulting & Automation for Nanaimo Businesses | NanaimoAI"
-  description="Stop wasting time on manual work. Get a free AI audit for your Nanaimo business. See how automation can save hours and cut costs."
+  title="AI Consulting & Automation in Nanaimo, BC | NanaimoAI"
+  description="AI consulting in Nanaimo, BC. We find the manual work AI can take off your team, then build and support the automation. Book a free AI audit."
   schema={schema}
 >
   <!-- Hero Section -->
@@ -38,7 +24,7 @@ const schema = {
     <div class="container">
       <div class="max-w-3xl">
         <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
-          Stop Wasting Hours on Work AI Can Do
+          Nanaimo AI Consulting: Stop Wasting Hours on Work AI Can Do
         </h1>
         <p class="text-xl text-neutral-600 mb-8">
           Nanaimo businesses are automating manual tasks, cutting operational costs, and freeing teams to do what matters. See what's possible for yours — free AI audit included.
@@ -80,7 +66,7 @@ const schema = {
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <a href="/services/automation" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/automation/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900">Workflow Automation</h3>
           <p class="text-neutral-600 mb-4">
             Cut manual data entry, approvals, and handoffs. We connect your tools so information flows without human touch.
@@ -88,7 +74,7 @@ const schema = {
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/chatbots" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/chatbots/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900">AI Chatbots & Customer Service</h3>
           <p class="text-neutral-600 mb-4">
             Answer common questions 24/7, qualify leads, book appointments. Your team handles complex issues humans actually need to solve.
@@ -96,7 +82,7 @@ const schema = {
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/trades" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/trades/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900">AI for Trades & Construction</h3>
           <p class="text-neutral-600 mb-4">
             Dispatch optimization, quote automation, site documentation. Get more jobs done without adding headcount.
@@ -104,7 +90,7 @@ const schema = {
           <p class="text-primary font-semibold no-underline">Learn more →</p>
         </a>
 
-        <a href="/services/professional-services" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+        <a href="/services/professional-services/" class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
           <h3 class="text-2xl font-semibold mb-3 text-neutral-900">Professional Services (Law, Accounting, Real Estate)</h3>
           <p class="text-neutral-600 mb-4">
             Contract analysis, due diligence, client intake. Reduce admin so you bill more hours and serve more clients.
@@ -114,7 +100,7 @@ const schema = {
       </div>
 
       <div class="mt-12 text-center">
-        <a href="/services" class="btn-secondary">View All Services</a>
+        <a href="/services/" class="btn-secondary">View All Services</a>
       </div>
     </div>
   </section>
@@ -170,33 +156,13 @@ const schema = {
       </p>
 
       <div class="max-w-3xl mx-auto space-y-6">
-        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
-          <summary class="font-semibold text-neutral-900">Will AI replace my staff?</summary>
-          <p class="text-neutral-600 mt-3">
-            No. AI is a force multiplier, not a replacement. It handles the repetitive tasks your team hates (data entry, scheduling, follow-ups), freeing them to do higher-value work that actually requires judgment. Most clients report their best people become even more valuable when freed from busywork.
-          </p>
-        </details>
-
-        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
-          <summary class="font-semibold text-neutral-900">How much does this cost?</summary>
-          <p class="text-neutral-600 mt-3">
-            Depends on scope. A simple automation might be $8–15K. A full workflow overhaul including training could be $30–50K+. Most clients recoup costs in 3–6 months through time savings alone. See our <a href="/pricing/">full pricing guide</a> for realistic ranges.
-          </p>
-        </details>
-
-        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
-          <summary class="font-semibold text-neutral-900">What if it doesn't work?</summary>
-          <p class="text-neutral-600 mt-3">
-            We pilot on low-risk workflows first. If the pilot doesn't deliver measurable time or cost savings, we adjust or stop before full implementation. Transparency and proof come before scale.
-          </p>
-        </details>
-
-        <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
-          <summary class="font-semibold text-neutral-900">What about privacy and data security?</summary>
-          <p class="text-neutral-600 mt-3">
-            All our implementations comply with <a href="/resources/ai-and-pipa/">PIPA and BC privacy law</a>. Data stays on your servers or approved Canadian infrastructure. We don't sell data or train models on your information.
-          </p>
-        </details>
+        {faqs.map((f) => (
+          <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer">
+            <summary class="font-semibold text-neutral-900">{f.q}</summary>
+            <p class="text-neutral-600 mt-3">{f.a}</p>
+          </details>
+        ))}
+        <p class="text-neutral-600 text-center">See the <a href="/pricing/">AI consulting pricing guide for BC</a> for realistic cost ranges.</p>
       </div>
 
       <div class="mt-12 text-center">

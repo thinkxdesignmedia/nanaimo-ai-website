@@ -1,4 +1,5 @@
 ---
+import { siteConfig } from '../config';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -65,7 +66,7 @@ import Layout from '../layouts/Layout.astro';
 
       <h2>Contact</h2>
       <p>
-        For questions about these terms, contact us at [YOUR_EMAIL] or [YOUR_PHONE].
+        For questions about these terms, contact us at {siteConfig.email}.
       </p>
     </div>
   </section>

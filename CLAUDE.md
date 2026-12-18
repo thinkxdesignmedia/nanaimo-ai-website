@@ -63,7 +63,8 @@ These placeholders exist across all `.astro` files and are NOT bugs:
 - **No Lorem Ipsum** — Every page has real, thoughtful content
 - **No hardcoded URLs** — Everything derives from `site` config in astro.config.mjs
 - **Lighthouse ≥95** — All categories. No compromises
-- **Footer credit:** "Website by Think X Design Media" with link to thinkxdesign.com. Non-negotiable
+- **Footer credit:** "Website by Think X Design Media" with link to thinkxdesign.ai (Joel, Dec 2026: keep the two sites separate but linked; leads go to Think X). Non-negotiable
+- **AI answer engines:** keep public/llms.txt and the AI crawler allows in public/robots.txt current when pages are added
 
 ## SEO Rules to Preserve
 - **One primary keyword per page.** Homepage: "AI consulting Nanaimo". Service pages: "AI automation", "AI chatbots", etc.
@@ -72,7 +73,7 @@ These placeholders exist across all `.astro` files and are NOT bugs:
 - **H1 matches title or is very close.** Readers and crawlers expect alignment
 - **Never mass-generate location pages.** The 2 location pages (Nanaimo, Parksville) are hand-written with distinct content. More would dilute SEO authority
 - **Internal links use varied anchor text.** Not all "learn more"—use "workflow automation", "AI chatbots for trading", etc.
-- **Sitemap auto-generates** at `/sitemap.xml`. Verify it includes all pages post-build
+- **Sitemap auto-generates** at `/sitemap-index.xml`. Verify it includes all pages post-build
 
 ## Copy Voice
 - Jargon-free, skeptical-business-owner friendly

@@ -1,0 +1,30 @@
+# NanaimoAI
+
+> NanaimoAI is an AI consulting and automation service for small and mid-sized businesses in Nanaimo, Parksville, Qualicum Beach and central Vancouver Island, British Columbia, Canada. It helps local businesses find manual work that AI can take over (data entry, scheduling, dispatch, quoting, customer questions), then builds, tests and supports the automation. Work starts with a free AI audit and a small pilot before any full rollout. The site is built and run with Think X Design Media (https://thinkxdesign.ai).
+
+Key facts:
+- Service area: Nanaimo, Lantzville, Ladysmith, Parksville, Qualicum Beach and central Vancouver Island, BC
+- Services: AI workflow automation, AI chatbots and customer service automation, AI for trades and construction, AI for law, accounting and real estate offices, AI training for teams
+- Approach: free audit, low-risk pilot, then rollout; built around BC privacy law (PIPA)
+- Contact: https://nanaimoai.com/contact/
+
+## Services
+- [AI services overview](https://nanaimoai.com/services/): all services in one place
+- [AI workflow automation](https://nanaimoai.com/services/automation/): connecting tools so data entry, approvals and handoffs run without manual work
+- [AI chatbots and customer service](https://nanaimoai.com/services/chatbots/): answering common questions, qualifying leads and booking appointments
+- [AI for trades and construction](https://nanaimoai.com/services/trades/): dispatch, quoting and job documentation for trades businesses
+- [AI for professional services](https://nanaimoai.com/services/professional-services/): client intake, document review and admin for law, accounting and real estate offices
+
+## Local
+- [AI consulting in Nanaimo](https://nanaimoai.com/locations/nanaimo/)
+- [AI automation in Parksville and Qualicum Beach](https://nanaimoai.com/locations/parksville/)
+
+## Guides and answers
+- [AI consulting costs in BC: 2026 pricing guide](https://nanaimoai.com/pricing/): realistic price ranges for audits, pilots and rollouts
+- [AI for small business in BC: a plain-English guide](https://nanaimoai.com/resources/ai-for-small-business-bc/)
+- [AI consulting FAQs](https://nanaimoai.com/faq/): cost, timelines, privacy and results
+- [Example project: AI dispatch for a trades company](https://nanaimoai.com/case-studies/dispatch-automation/): an illustrative example, not a named client
+
+## About
+- [About NanaimoAI](https://nanaimoai.com/about/)
+- [Contact and free AI audit](https://nanaimoai.com/contact/)

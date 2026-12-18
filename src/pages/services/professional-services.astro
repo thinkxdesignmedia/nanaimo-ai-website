@@ -7,11 +7,19 @@ const schema = {
   "@type": "Service",
   "name": "AI for Professional Services",
   "description": "AI automation for law firms, accounting practices, and professional services",
+  "serviceType": "Business Automation",
+  "provider": { "@id": "https://nanaimoai.com/#organization" },
+  "areaServed": [
+    { "@type": "City", "name": "Nanaimo" },
+    { "@type": "City", "name": "Parksville" },
+    { "@type": "City", "name": "Qualicum Beach" },
+    { "@type": "AdministrativeArea", "name": "Vancouver Island" }
+  ]
 };
 ---
 
 <Layout
-  title="AI Automation for Law, Accounting & Professional Services | NanaimoAI"
+  title="AI for Law, Accounting & Real Estate Firms | NanaimoAI"
   description="Contract analysis, due diligence, client intake automation. Bill more hours, serve more clients, cut admin overhead."
   schema={schema}
 >

@@ -1,10 +1,11 @@
 ---
+import { siteConfig } from '../config';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
   title="Privacy Policy | NanaimoAI"
-  description="Privacy policy for nanaimoai.com"
+  description="How NanaimoAI collects, uses and protects information submitted through nanaimoai.com, in line with BC privacy law (PIPA)."
 >
   <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
     <div class="container max-w-3xl">
@@ -51,7 +52,7 @@ import Layout from '../layouts/Layout.astro';
 
       <h2>Contact Us</h2>
       <p>
-        If you have questions about this privacy policy, contact us at [YOUR_EMAIL] or [YOUR_PHONE].
+        If you have questions about this privacy policy, contact us at {siteConfig.email}.
       </p>
     </div>
   </section>

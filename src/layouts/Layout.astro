@@ -2,6 +2,7 @@
 import '../styles/globals.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { siteConfig } from '../config';
 
 interface Props {
   title: string;
@@ -9,15 +10,66 @@ interface Props {
   canonical?: string;
   ogImage?: string;
   schema?: any;
+  noindex?: boolean;
 }
 
-const { title, description, canonical, ogImage = 'https://nanaimoai.com/og-image.jpg', schema } = Astro.props;
-const url = Astro.url.href;
-const canonicalURL = new URL(canonical || url, Astro.site);
+const { title, description, canonical, ogImage, schema, noindex = false } = Astro.props;
+
+// Canonical always ends in a slash, matching how Cloudflare Pages serves Astro's directory build
+const rawPath = canonical ? new URL(canonical, Astro.site).pathname : Astro.url.pathname;
+const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalURL = new URL(path, Astro.site).href;
+const ogImageURL = new URL(ogImage || '/og-image.png', Astro.site).href;
+const siteURL = new URL('/', Astro.site).href;
+const orgId = `${siteURL}#organization`;
+
+// Sitewide entity graph: who runs the site, what it is, where it serves.
+const organization: Record<string, any> = {
+  '@type': 'ProfessionalService',
+  '@id': orgId,
+  name: siteConfig.businessName,
+  url: siteURL,
+  logo: new URL('/favicon.svg', Astro.site).href,
+  image: ogImageURL,
+  description: 'AI consulting, workflow automation and AI chatbots for small businesses in Nanaimo, Parksville and central Vancouver Island, BC.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Nanaimo', addressRegion: 'BC', addressCountry: 'CA' },
+  areaServed: siteConfig.areaServed.map((name) => ({ '@type': 'Place', name: `${name}, BC` })),
+  knowsAbout: ['AI consulting', 'Business process automation', 'AI chatbots', 'AI for trades businesses', 'AI training for teams', 'BC PIPA privacy compliance'],
+  parentOrganization: { '@type': 'Organization', name: siteConfig.partnerName, url: siteConfig.partnerUrl },
+};
+if (siteConfig.email) organization.email = siteConfig.email;
+if (siteConfig.phone) organization.telephone = siteConfig.phone;
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${siteURL}#website`,
+  url: siteURL,
+  name: siteConfig.businessName,
+  inLanguage: 'en-CA',
+  publisher: { '@id': orgId },
+};
+
+// Breadcrumbs built from the URL, so every page gets them without extra work
+const segments = path.split('/').filter(Boolean);
+const label = (seg: string) => seg.split('-').map((w) => (w === 'ai' ? 'AI' : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+const breadcrumb = segments.length
+  ? {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', path: '/' }, ...segments.map((seg, i) => ({ name: label(seg), path: `/${segments.slice(0, i + 1).join('/')}/` }))].map(
+        (c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).href })
+      ),
+    }
+  : null;
+
+const pageSchemas = (Array.isArray(schema) ? schema : schema ? [schema] : []).map((s: any) => {
+  const { ['@context']: _ctx, ...rest } = s;
+  return rest;
+});
+const graph = { '@context': 'https://schema.org', '@graph': [organization, website, ...(breadcrumb ? [breadcrumb] : []), ...pageSchemas] };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,32 +77,35 @@ const canonicalURL = new URL(canonical || url, Astro.site);
     <!-- SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="AI consulting, AI automation, AI services, Nanaimo, Vancouver Island, BC" />
     <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="geo.region" content="CA-BC" />
+    <meta name="geo.placename" content="Nanaimo" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.businessName} />
+    <meta property="og:locale" content="en_CA" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={ogImageURL} />
 
-    <!-- Favicon -->
+    <!-- Favicon and machine-readable summary for AI assistants -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
-    <!-- Preconnect fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    )}
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
 
   <body class="bg-neutral-50">
