@@ -1,81 +1,105 @@
 ---
-// This form will be handled by a Cloudflare Pages Function
+// Posts to the Cloudflare Pages Function at functions/api/contact.js.
+// Replace [YOUR_TURNSTILE_SITE_KEY] with the public site key from the Turnstile dashboard.
+const TURNSTILE_SITE_KEY = '[YOUR_TURNSTILE_SITE_KEY]';
 ---
 
-<form method="POST" action="/api/contact" class="max-w-2xl mx-auto">
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<form id="contact-form" method="POST" action="/api/contact" class="max-w-2xl mx-auto" novalidate>
   <div class="mb-6">
     <label for="name" class="block text-sm font-semibold text-neutral-900 mb-2">
       Your Name
     </label>
-    <input
-      type="text"
-      id="name"
-      name="name"
-      required
-      class="form-input"
-      placeholder="John Smith"
-    />
+    <input type="text" id="name" name="name" required autocomplete="name" class="form-input" placeholder="John Smith" />
   </div>
 
   <div class="mb-6">
     <label for="email" class="block text-sm font-semibold text-neutral-900 mb-2">
       Email Address
     </label>
-    <input
-      type="email"
-      id="email"
-      name="email"
-      required
-      class="form-input"
-      placeholder="john@example.com"
-    />
+    <input type="email" id="email" name="email" required autocomplete="email" class="form-input" placeholder="john@example.com" />
   </div>
 
   <div class="mb-6">
     <label for="business" class="block text-sm font-semibold text-neutral-900 mb-2">
       Business Name
     </label>
-    <input
-      type="text"
-      id="business"
-      name="business"
-      class="form-input"
-      placeholder="Your Business"
-    />
+    <input type="text" id="business" name="business" autocomplete="organization" class="form-input" placeholder="Your Business" />
   </div>
 
   <div class="mb-6">
     <label for="biggest-timewaster" class="block text-sm font-semibold text-neutral-900 mb-2">
       What's your biggest time-waster right now?
     </label>
-    <textarea
-      id="biggest-timewaster"
-      name="biggest-timewaster"
-      required
-      rows="5"
-      class="form-input"
-      placeholder="Tell us about the work that's eating up your team's time..."
-    ></textarea>
+    <textarea id="biggest-timewaster" name="biggest-timewaster" required rows="5" class="form-input" placeholder="Tell us about the work that's eating up your team's time..."></textarea>
   </div>
 
   <div class="mb-6">
     <label for="phone" class="block text-sm font-semibold text-neutral-900 mb-2">
       Phone (Optional)
     </label>
-    <input
-      type="tel"
-      id="phone"
-      name="phone"
-      class="form-input"
-      placeholder="(250) 555-0123"
-    />
+    <input type="tel" id="phone" name="phone" autocomplete="tel" class="form-input" placeholder="(250) 555-0123" />
   </div>
 
-  <button type="submit" class="btn-primary w-full">
+  <!-- Honeypot: hidden from people, bots tend to fill it in -->
+  <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+    <label for="website">Leave this field empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="mb-6">
+    <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-theme="light"></div>
+  </div>
+
+  <button type="submit" id="contact-submit" class="btn-primary w-full">
     Request Free AI Audit
   </button>
+
+  <p id="contact-status" role="status" aria-live="polite" class="text-sm text-center mt-4 min-h-[1.25rem]"></p>
 
   <p class="text-xs text-neutral-500 text-center mt-4">
     We'll review your operation and send you a tailored 3-step roadmap within 2 business days.
   </p>
 </form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('contact-status');
+  const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!status || !submit) return;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    submit.disabled = true;
+    status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-neutral-600';
+    status.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.ok && data.success) {
+        form.reset();
+        (window as any).turnstile?.reset();
+        status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-green-700 font-semibold';
+        status.textContent = data.message || 'Thank you. We will be in touch soon.';
+      } else {
+        (window as any).turnstile?.reset();
+        status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-red-700';
+        status.textContent = data.error || 'Something went wrong. Please try again or email us directly.';
+      }
+    } catch {
+      status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-red-700';
+      status.textContent = 'We could not reach the server. Check your connection and try again.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>

@@ -173,7 +173,11 @@ async function sendEmailViaResend(submissionData, env) {
     return false;
   }
 
-  const notifyEmail = env.NOTIFY_EMAIL || 'leads@example.com';
+  const notifyEmail = env.NOTIFY_EMAIL;
+  if (!notifyEmail) {
+    console.warn('NOTIFY_EMAIL not configured');
+    return false;
+  }
   const bccEmail = env.NOTIFY_BCC_EMAIL; // Optional second address
 
   const emailBody = `

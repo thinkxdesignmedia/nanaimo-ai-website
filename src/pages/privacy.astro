@@ -4,54 +4,75 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="Privacy Policy | NanaimoAI"
-  description="Privacy policy for nanaimoai.com"
+  description="How NanaimoAI collects, uses, and protects the information you send us through this website."
+  canonical="/privacy/"
 >
   <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
     <div class="container max-w-3xl">
       <h1 class="text-5xl font-bold text-neutral-900 mb-6 leading-tight">
         Privacy Policy
       </h1>
-      <p class="text-neutral-600">Last updated: 2026</p>
+      <p class="text-neutral-600">Last updated: December 18, 2026</p>
     </div>
   </section>
 
   <section class="py-20">
-    <div class="container max-w-3xl prose prose-lg">
-      <h2>Overview</h2>
+    <div class="container max-w-3xl post-body">
+      <h2>Who we are</h2>
       <p>
-        NanaimoAI ("we", "us", "our") respects your privacy. This policy explains how we collect, use, disclose, and safeguard information about you when you visit nanaimoai.com.
+        NanaimoAI operates nanaimoai.com. We are based in British Columbia. This policy explains what personal information we collect through this site, why, and what you can do about it. It is written to meet the requirements of BC's Personal Information Protection Act (PIPA).
       </p>
 
-      <h2>Information We Collect</h2>
-      <p>
-        <strong>Information you provide directly:</strong> When you fill out our contact form or request an audit, we collect your name, email, phone number, business name, and the description of your operational challenge. This information is used only to contact you about your audit request and deliver services you request.
-      </p>
+      <h2>What we collect</h2>
+      <p><strong>Contact and audit requests.</strong> When you submit the contact form, we collect your name, email address, and, if you provide them, your business name and phone number. We also collect the description of the operational problem you type in.</p>
+      <p><strong>Technical details.</strong> When you submit the form, our server receives your browser's user agent and the country your request came from. We use these to spot abuse and to understand where enquiries come from.</p>
+      <p><strong>Analytics.</strong> If analytics is enabled on this site, Google Analytics 4 records anonymous page-view and usage data. IP addresses are truncated before storage, and we have turned off Google's advertising and personalization signals.</p>
 
-      <p>
-        <strong>Automatic information:</strong> We use Cloudflare analytics to understand site traffic patterns (page views, traffic sources, user flow). No personally identifiable information is tracked.
-      </p>
-
-      <h2>How We Use Your Information</h2>
+      <h2>Why we collect it</h2>
       <ul>
-        <li>To respond to your inquiry and schedule an audit</li>
-        <li>To deliver consulting services you request</li>
-        <li>To improve our website and services</li>
-        <li>To comply with legal obligations</li>
+        <li>To reply to your enquiry and arrange a free audit.</li>
+        <li>To deliver consulting work you ask us to do.</li>
+        <li>To block spam and automated submissions.</li>
+        <li>To understand which pages help visitors, so we can improve them.</li>
       </ul>
+      <p>We do not use your contact details for marketing lists unless you ask to be added.</p>
 
-      <h2>PIPA Compliance</h2>
-      <p>
-        This site is hosted on Cloudflare and operates within British Columbia. All personal information is stored securely and never sold or shared with third parties. You have the right to request access to, correction of, or deletion of your personal information at any time.
-      </p>
+      <h2>Who receives it</h2>
+      <p>Your form submission is delivered by email through Resend, our email provider, to the NanaimoAI inbox. A backup copy is stored in Cloudflare KV, the storage service that hosts this site, so an enquiry is not lost if email delivery fails. Cloudflare also checks each form submission with Turnstile, its anti-bot service.</p>
+      <p>We do not sell personal information. We share it only with the service providers above, and only to operate the site and respond to you.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Backup copies of form submissions are deleted automatically after 90 days. Emails in our inbox are kept for as long as needed to answer your enquiry and, if you become a client, for as long as our business records require. If you ask us to delete your information, we will do so within 30 days, except where the law requires us to keep it.</p>
+
+      <h2>Where it is stored</h2>
+      <p>Form data passes through Cloudflare and Resend. Those companies may process data outside Canada. If you are not comfortable with that, do not submit the form and email us instead.</p>
 
       <h2>Cookies</h2>
+      <p>The site itself sets no tracking cookies. Cloudflare may set a security cookie to protect the site from abuse. If analytics is enabled, Google Analytics may set its own cookies. You can block them in your browser settings.</p>
+
+      <h2>Your rights under PIPA</h2>
+      <p>You can ask us:</p>
+      <ul>
+        <li>What personal information we hold about you.</li>
+        <li>To correct it.</li>
+        <li>To delete it.</li>
+        <li>To stop using it for a purpose you no longer agree to.</li>
+      </ul>
+      <p>Send the request to <a href="mailto:[YOUR_EMAIL]">[YOUR_EMAIL]</a>. We will confirm your identity before we act on it and reply within 30 days.</p>
+
+      <h2>Children</h2>
+      <p>This site is for business owners. We do not knowingly collect information from anyone under 18.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change how we handle personal information, we will update this page and the date above.</p>
+
+      <h2>Contact us</h2>
       <p>
-        This site does not use tracking cookies. Cloudflare may set a minimal cookie for performance and security purposes only.
+        Questions about this policy: <a href="mailto:[YOUR_EMAIL]">[YOUR_EMAIL]</a> or [YOUR_PHONE].
       </p>
 
-      <h2>Contact Us</h2>
-      <p>
-        If you have questions about this privacy policy, contact us at [YOUR_EMAIL] or [YOUR_PHONE].
+      <p class="text-sm text-neutral-500">
+        This page describes our practices in plain language. It is not legal advice. Have a lawyer review it before relying on it for your own business.
       </p>
     </div>
   </section>

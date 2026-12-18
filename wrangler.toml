@@ -1,0 +1,5 @@
+# Cloudflare Pages project config. Secrets live in the dashboard, never here.
+# KV binding SUBMISSIONS_KV is added in Pages > Settings > Bindings (see OWNER-ACTIONS.md).
+name = "nanaimo-ai-website"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"

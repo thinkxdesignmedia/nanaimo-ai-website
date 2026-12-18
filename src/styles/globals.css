@@ -67,3 +67,15 @@ button {
 .form-input {
   @apply w-full px-4 py-3 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
 }
+
+/* Long-form post body. No typography plugin, so the rules live here. */
+.post-body p { @apply mb-5 text-lg leading-relaxed text-neutral-700; }
+.post-body h2 { @apply text-3xl font-bold mt-12 mb-4; }
+.post-body h3 { @apply text-2xl font-semibold mt-8 mb-3; }
+.post-body ul { @apply list-disc pl-6 mb-5 space-y-2 text-lg text-neutral-700; }
+.post-body ol { @apply list-decimal pl-6 mb-5 space-y-2 text-lg text-neutral-700; }
+.post-body a { @apply text-primary underline underline-offset-2; }
+.post-body strong { @apply text-neutral-900 font-semibold; }
+.post-body blockquote { @apply border-l-4 border-primary pl-5 italic text-neutral-700 my-6; }
+.post-body table { @apply w-full text-left my-6 border-collapse text-base; }
+.post-body th, .post-body td { @apply border-b border-neutral-200 py-2 pr-4 align-top; }
