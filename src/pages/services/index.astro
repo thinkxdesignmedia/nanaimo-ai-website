@@ -2,12 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 
 const services = [
-  { title: 'AI Workflow Automation', href: '/services/automation', desc: 'Automate manual processes and data entry' },
-  { title: 'AI Chatbots & Customer Service', href: '/services/chatbots', desc: '24/7 customer support automation' },
-  { title: 'AI for Trades & Construction', href: '/services/trades', desc: 'Dispatch, scheduling, and quote automation' },
-  { title: 'Professional Services (Law, Accounting, Real Estate)', href: '/services/professional-services', desc: 'Contract review, due diligence, client intake' },
-  { title: 'AI for Retail & Restaurants', href: '/services/retail', desc: 'Inventory, staffing, and customer engagement' },
-  { title: 'AI Training & Workshops', href: '/services/training', desc: 'Upskill your team on AI tools and automation' },
+  { title: 'AI Workflow Automation', href: '/services/automation/', desc: 'Automate manual processes and data entry', cta: 'Learn more' },
+  { title: 'AI Chatbots & Customer Service', href: '/services/chatbots/', desc: '24/7 customer support automation', cta: 'Learn more' },
+  { title: 'AI for Trades & Construction', href: '/services/trades/', desc: 'Dispatch, scheduling, and quote automation', cta: 'Learn more' },
+  { title: 'Professional Services (Law, Accounting, Real Estate)', href: '/services/professional-services/', desc: 'Contract review, due diligence, client intake', cta: 'Learn more' },
+  { title: 'AI for Retail & Restaurants', href: '/contact/', cta: 'Ask about this', desc: 'Inventory, staffing, and customer engagement' },
+  { title: 'AI Training & Workshops', href: '/contact/', cta: 'Ask about this', desc: 'Upskill your team on AI tools and automation' },
 ];
 ---
 
@@ -45,7 +45,7 @@ const services = [
           <a href={service.href} class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
             <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">{service.title}</h3>
             <p class="text-neutral-600 mb-4">{service.desc}</p>
-            <p class="text-primary font-semibold no-underline">Learn more →</p>
+            <p class="text-primary font-semibold no-underline">{service.cta} →</p>
           </a>
         ))}
       </div>
