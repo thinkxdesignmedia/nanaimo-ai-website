@@ -63,10 +63,10 @@ const schema = [
   <div class="container max-w-3xl pb-16 post-body">
     <slot />
 
-    <aside class="mt-14 p-8 rounded-xl bg-primary/5 border border-primary/20">
+    <aside class="mt-14 p-8 bg-primary/5 border-2 border-ink border-primary/20">
       <h2 class="mt-0">Want to know what this means for your business?</h2>
       <p>
-        We do a free 30-minute audit. We look at where your team's hours go, tell you which task is worth automating first, and say so plainly if it isn't worth it yet.
+        We do a free audit. We look at where your team's hours go, tell you which task is worth automating first, and say so plainly if it isn't worth it yet.
       </p>
       <p class="mb-0">
         Related service: <a href={serviceLink}>{serviceLabel}</a> · <a href="/contact/">Book the free audit</a>
@@ -75,12 +75,12 @@ const schema = [
   </div>
 
   {related.length > 0 && (
-    <section class="py-16 bg-white border-t border-neutral-200">
+    <section class="py-16 bg-white border-t-2 border-ink">
       <div class="container">
         <h2 class="text-3xl font-bold mb-8">Keep reading</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {related.map((r) => (
-            <a href={`/resources/${r.id}`} class="block p-6 bg-neutral-50 border border-neutral-200 rounded-xl hover:border-primary transition-colors">
+            <a href={`/resources/${r.id}`} class="block p-6 bg-paper border-2 border-ink hover:border-ink transition-colors">
               <p class="text-xs font-semibold text-primary uppercase tracking-wide mb-2">{r.data.category}</p>
               <h3 class="text-lg font-semibold text-neutral-900 mt-0 mb-2">{r.data.title}</h3>
               <p class="text-sm text-neutral-600 mb-0">{r.data.description}</p>

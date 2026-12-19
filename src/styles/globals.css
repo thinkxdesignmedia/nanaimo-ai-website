@@ -72,6 +72,10 @@
     @apply w-full px-4 py-3.5 bg-paper border-2 border-ink text-ink placeholder:text-neutral-400 focus:outline-none focus:bg-white focus:shadow-slab;
   }
 
+  .cta-section {
+    @apply relative bg-ink text-paper border-2 border-ink px-6 py-16 md:px-20 md:py-24 text-center shadow-slab;
+  }
+
   .ticket {
     @apply relative bg-white border-2 border-ink p-7 md:p-9;
   }

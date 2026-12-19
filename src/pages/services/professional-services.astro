@@ -16,7 +16,7 @@ const schema = {
   schema={schema}
 >
   <!-- Hero -->
-  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+  <section class="border-b-2 border-ink pt-16 pb-14 md:pt-24 md:pb-20">
     <div class="container">
       <nav class="mb-8">
         <a href="/" class="text-primary hover:underline">Home</a>
@@ -80,15 +80,15 @@ const schema = {
       <h2 class="text-4xl font-bold mb-12">AI Tailored to Your Practice</h2>
 
       <div class="space-y-6">
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+        <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Law Firms</h3>
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Contract review and redlining, due diligence automation, legal research, client intake, billable hour tracking</p>
           </div>
-          <p class="text-sm text-neutral-500">Typical time saved: 12-15 hrs/week | Allows 1-2 additional clients per lawyer</p>
+          <p class="text-sm text-neutral-500">Time saved depends on your intake volume, and we measure it during the pilot</p>
         </div>
 
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+        <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Accounting & Tax Practices</h3>
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Client data intake and standardization, tax return prep review, compliance checklist automation, audit documentation</p>
@@ -96,7 +96,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Typical time saved: 8-10 hrs/week | Increase client load without adding staff</p>
         </div>
 
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+        <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Real Estate Practices</h3>
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Offer analysis, due diligence summary, contract review, closing document prep, title review automation</p>
@@ -104,7 +104,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Typical time saved: 6-8 hrs/week per lawyer | Faster closes, fewer closing delays</p>
         </div>
 
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
+        <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Consulting Firms</h3>
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Proposal automation, client reporting, research summarization, time tracking, engagement documentation</p>
@@ -121,7 +121,7 @@ const schema = {
       <h2 class="text-4xl font-bold mb-12">Specific Automation We Build</h2>
 
       <div class="space-y-6">
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">AI Contract Review</h3>
           <p class="text-neutral-700 mb-3">
             Upload a contract. AI extracts key terms, flags unusual clauses, highlights risks, identifies missing sections. Lawyer reviews the AI summary instead of reading the whole contract. First pass takes 20% of the time.
@@ -129,7 +129,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Time saved: 2-4 hrs per contract | Quality: AI flags things humans miss</p>
         </div>
 
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Client Intake Automation</h3>
           <p class="text-neutral-700 mb-3">
             Client fills questionnaire online. AI extracts answers, populates intake form, creates file structure, flags missing info. Your team gets a clean, standardized intake packet ready to work with.
@@ -137,7 +137,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Time saved: 1-2 hrs per new client | Consistency: no missed questions</p>
         </div>
 
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Due Diligence Summarization</h3>
           <p class="text-neutral-700 mb-3">
             Stack of documents for a deal. AI reads everything, creates summary of key issues, identifies gaps. Lawyers focus on strategy, not reading 50 pages of boilerplate.
@@ -145,7 +145,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Time saved: 8-12 hrs per deal | Speed: due diligence can start immediately</p>
         </div>
 
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Billable Hour Automation</h3>
           <p class="text-neutral-700 mb-3">
             Calendar events, document edits, email threads — AI infers billable work and pre-fills time entries. Lawyers review and approve instead of manually logging everything. Time tracking becomes effortless.
@@ -153,7 +153,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Time saved: 1-2 hrs per lawyer per week | Revenue: more billable hours actually recorded</p>
         </div>
 
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Compliance & Audit Automation</h3>
           <p class="text-neutral-700 mb-3">
             Compliance checklists run automatically. AI verifies file completeness, monitors deadline dates, flags if docs are missing. Compliance is continuous, not a painful annual audit prep.
@@ -161,7 +161,7 @@ const schema = {
           <p class="text-sm text-neutral-500">Time saved: 3-4 hrs per audit cycle | Quality: zero missed requirements</p>
         </div>
 
-        <div class="bg-neutral-50 p-8 rounded-xl">
+        <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Client Communication Automation</h3>
           <p class="text-neutral-700 mb-3">
             Deadline reminders, "ready for review" notifications, monthly bill summaries — all sent automatically on schedule. Clients always know what's happening. No dropped follow-ups.
@@ -183,7 +183,7 @@ const schema = {
           <p class="text-neutral-600">Freed per lawyer per week</p>
         </div>
         <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">$8-15K+</p>
+          <p class="text-5xl font-bold text-primary mb-2">$5–15K+</p>
           <p class="text-neutral-600">Additional revenue per lawyer annually</p>
         </div>
         <div class="text-center">
@@ -192,7 +192,7 @@ const schema = {
         </div>
       </div>
 
-      <div class="bg-neutral-50 p-8 rounded-xl">
+      <div class="bg-paper p-8">
         <h3 class="text-2xl font-semibold mb-4">Example: 4-Lawyer Firm</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
@@ -228,19 +228,19 @@ const schema = {
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-neutral-50 p-6 rounded-lg">
+        <div class="bg-paper p-6">
           <h4 class="font-semibold mb-2">✓ PIPA Compliance</h4>
           <p class="text-neutral-700 text-sm">All data stays in Canada. No U.S. cloud providers without explicit agreement.</p>
         </div>
-        <div class="bg-neutral-50 p-6 rounded-lg">
+        <div class="bg-paper p-6">
           <h4 class="font-semibold mb-2">✓ Attorney-Client Privilege</h4>
           <p class="text-neutral-700 text-sm">AI doesn't train on your data. All information stays confidential.</p>
         </div>
-        <div class="bg-neutral-50 p-6 rounded-lg">
+        <div class="bg-paper p-6">
           <h4 class="font-semibold mb-2">✓ Audit Trails</h4>
           <p class="text-neutral-700 text-sm">Full logging of AI decisions for compliance verification.</p>
         </div>
-        <div class="bg-neutral-50 p-6 rounded-lg">
+        <div class="bg-paper p-6">
           <h4 class="font-semibold mb-2">✓ Human Oversight</h4>
           <p class="text-neutral-700 text-sm">AI assists; humans approve. No autonomous decisions on legal matters.</p>
         </div>
@@ -249,7 +249,7 @@ const schema = {
   </section>
 
   <!-- CTA -->
-  <section id="contact" class="py-20 bg-neutral-50">
+  <section id="contact" class="py-20 bg-paper">
     <div class="container">
       <div class="max-w-3xl mx-auto">
         <h2 class="text-4xl font-bold mb-4 text-center">Ready to Reclaim Your Team's Billable Time?</h2>

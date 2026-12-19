@@ -2,10 +2,23 @@
 import Layout from '../../layouts/Layout.astro';
 
 const services = [
-  { title: 'AI Workflow Automation', href: '/services/automation', desc: 'Automate manual processes and data entry' },
-  { title: 'AI Chatbots & Customer Service', href: '/services/chatbots', desc: '24/7 customer support automation' },
-  { title: 'AI for Trades & Construction', href: '/services/trades', desc: 'Dispatch, scheduling, and quote automation' },
-  { title: 'Professional Services (Law, Accounting, Real Estate)', href: '/services/professional-services', desc: 'Contract review, due diligence, client intake' },
+  { no: 'WO-01', title: 'Workflow automation', href: '/services/automation/', desc: 'Data entry, approvals, and handoffs between your tools, so information moves without someone retyping it.' },
+  { no: 'WO-02', title: 'Chatbots and customer replies', href: '/services/chatbots/', desc: 'Routine questions answered at any hour, leads qualified, and appointments booked.' },
+  { no: 'WO-03', title: 'Trades and construction', href: '/services/trades/', desc: 'Dispatch, scheduling, quote drafts, and site paperwork.' },
+  { no: 'WO-04', title: 'Law, accounting, real estate', href: '/services/professional-services/', desc: 'Contract review, due diligence, and client intake.' },
+];
+
+const steps = [
+  { n: '1', title: 'Free audit', body: 'We review your operations and identify where the hours go.' },
+  { n: '2', title: 'Custom design', body: 'We build for your specific workflow, not a generic template.' },
+  { n: '3', title: 'Pilot and test', body: 'We start on one workflow and adjust with your team.' },
+  { n: '4', title: 'Scale and support', body: 'We roll out across the team and stay on for the follow-up.' },
+];
+
+const commitments = [
+  { title: 'Local', body: 'We work with Nanaimo and Vancouver Island businesses. We know the trades, the offices, and the seasons that shape them.' },
+  { title: 'Measured', body: 'Every pilot is judged on hours saved or money kept. If it doesn\'t deliver, we adjust or stop.' },
+  { title: 'Clear', body: 'Fixed scope and a written quote. You keep the workflows, the documentation, and the data.' },
 ];
 ---
 
@@ -13,120 +26,74 @@ const services = [
   title="AI Services for Nanaimo Businesses | NanaimoAI"
   description="Custom AI consulting and automation services designed for Nanaimo and Vancouver Island businesses. From chatbots to workflow automation."
 >
-  <!-- Hero -->
-  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+  <section class="border-b-2 border-ink pt-16 pb-16 md:pt-24 md:pb-24">
     <div class="container">
-      <nav class="mb-8">
-        <a href="/" class="text-primary hover:underline">Home</a>
-        <span class="text-neutral-500 mx-2">/</span>
-        <span class="text-neutral-700">Services</span>
+      <nav aria-label="Breadcrumb" class="mb-10 font-mono text-xs uppercase tracking-[0.12em] text-neutral-600">
+        <a href="/" class="text-ink">Home</a> <span class="mx-2">/</span> <span>Services</span>
       </nav>
-
-      <div class="max-w-3xl">
-        <h1 class="text-5xl md:text-6xl font-bold text-neutral-900 mb-6 leading-tight">
-          Custom AI Solutions Built for Your Business
-        </h1>
-        <p class="text-xl text-neutral-600">
-          From workflow automation to customer service chatbots, we design AI that delivers measurable ROI for Nanaimo and Vancouver Island businesses.
-        </p>
-      </div>
+      <p class="kicker mb-6">Services</p>
+      <h1 class="max-w-4xl">Four kinds of work, one clear quote.</h1>
+      <p class="lead mt-8 max-w-2xl">Pick the area closest to your problem. We'll tell you if it's the right place to start, and if it isn't, we'll say so.</p>
     </div>
   </section>
 
-  <!-- Services Grid -->
-  <section class="py-20">
+  <section class="section pb-24">
     <div class="container">
-      <h2 class="text-4xl font-bold mb-12">What We Offer</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        {services.map(service => (
-          <a href={service.href} class="block p-8 bg-white border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
-            <h3 class="text-2xl font-semibold mb-3 text-neutral-900 no-underline">{service.title}</h3>
-            <p class="text-neutral-600 mb-4">{service.desc}</p>
-            <p class="text-primary font-semibold no-underline">Learn more →</p>
+      <div class="grid gap-0 border-2 border-ink bg-white md:grid-cols-2">
+        {services.map((s, i) => (
+          <a href={s.href} class={`group flex flex-col justify-between gap-10 p-8 md:p-10 no-underline decoration-0 transition-colors hover:bg-ink hover:text-paper ${i % 2 === 0 ? 'md:border-r-2 border-ink' : ''} ${i < 2 ? 'border-b-2 border-ink' : ''}`}>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-signal">{s.no}</span>
+                <span class="font-mono text-xs opacity-60 group-hover:text-signal group-hover:opacity-100">Open &rarr;</span>
+              </div>
+              <h2 class="mt-6 text-3xl md:text-4xl group-hover:text-paper">{s.title}</h2>
+            </div>
+            <p class="mb-0 max-w-md text-lg group-hover:text-neutral-200">{s.desc}</p>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section class="py-20 bg-white">
+  <section class="section border-y-2 border-ink bg-ink text-paper">
     <div class="container">
-      <h2 class="text-4xl font-bold mb-12">Our Approach</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="text-center">
-          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-            1
-          </div>
-          <h3 class="text-xl font-semibold mb-3">Free Audit</h3>
-          <p class="text-neutral-600">We review your operations and identify AI opportunities</p>
-        </div>
-
-        <div class="text-center">
-          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-            2
-          </div>
-          <h3 class="text-xl font-semibold mb-3">Custom Design</h3>
-          <p class="text-neutral-600">We build a solution tailored to your specific workflow</p>
-        </div>
-
-        <div class="text-center">
-          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-            3
-          </div>
-          <h3 class="text-xl font-semibold mb-3">Pilot & Test</h3>
-          <p class="text-neutral-600">We implement on a test basis and iterate with your team</p>
-        </div>
-
-        <div class="text-center">
-          <div class="inline-block w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-            4
-          </div>
-          <h3 class="text-xl font-semibold mb-3">Scale & Support</h3>
-          <p class="text-neutral-600">We roll out across your team and provide ongoing support</p>
-        </div>
-      </div>
+      <p class="kicker mb-6 text-paper">How a project runs</p>
+      <h2 class="mt-0 text-paper">Four steps, each one checked</h2>
+      <ol class="mt-16 grid gap-10 md:grid-cols-4">
+        {steps.map((s) => (
+          <li class="border-t-2 border-signal pt-6">
+            <span class="font-mono text-sm font-semibold text-signal">0{s.n}</span>
+            <h3 class="mt-3 text-2xl text-paper">{s.title}</h3>
+            <p class="text-neutral-300">{s.body}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <!-- Why Us -->
-  <section class="py-20">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-12">Why Choose NanaimoAI</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
-          <h3 class="text-xl font-semibold mb-3">Local Expertise</h3>
-          <p class="text-neutral-600">
-            We work with Nanaimo and Vancouver Island businesses specifically. We understand your market, your challenges, and your growth potential.
-          </p>
-        </div>
-
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
-          <h3 class="text-xl font-semibold mb-3">Results First</h3>
-          <p class="text-neutral-600">
-            We don't sell hype. Every AI implementation is measured by time saved or revenue gained. If it doesn't deliver, we adjust or stop.
-          </p>
-        </div>
-
-        <div class="bg-white p-8 border border-neutral-200 rounded-xl">
-          <h3 class="text-xl font-semibold mb-3">Transparency</h3>
-          <p class="text-neutral-600">
-            Fixed pricing, realistic timelines, and honest conversations about what's possible. No vendor lock-in, no surprise costs.
-          </p>
-        </div>
+  <section class="section">
+    <div class="container grid gap-14 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="kicker mb-6">Why NanaimoAI</p>
+        <h2 class="mt-0">Three things we keep to</h2>
       </div>
+      <ul class="md:col-span-7">
+        {commitments.map((c) => (
+          <li class="border-t-2 border-ink py-8 last:border-b-2">
+            <h3 class="mt-0 text-3xl">{c.title}</h3>
+            <p class="mb-0 max-w-xl text-lg">{c.body}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="py-20 bg-neutral-50">
-    <div class="container text-center">
-      <h2 class="text-4xl font-bold mb-4">Ready to Explore Your AI Potential?</h2>
-      <p class="text-xl text-neutral-600 mb-8">Book a free 30-minute audit. No obligation, no sales pressure.</p>
-      <a href="/contact" class="btn-primary">Schedule Your Audit</a>
+  <section class="container pb-24">
+    <div class="cta-section">
+      <h2 class="mt-0 text-white">Not sure which one fits?</h2>
+      <p class="mx-auto mb-8 max-w-xl text-lg text-neutral-300">Book a free audit. We'll look at how your week actually runs and point you at the right starting place.</p>
+      <a href="/contact/" class="btn-primary bg-white text-ink hover:bg-neutral-100">Book free audit</a>
     </div>
   </section>
 </Layout>

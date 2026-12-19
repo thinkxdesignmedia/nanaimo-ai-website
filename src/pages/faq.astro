@@ -70,7 +70,7 @@ const faqs = [
   }}
 >
   <!-- Hero -->
-  <section class="pt-20 pb-16 bg-gradient-to-b from-primary/5 to-transparent">
+  <section class="border-b-2 border-ink pt-16 pb-14 md:pt-24 md:pb-20">
     <div class="container">
       <nav class="mb-8">
         <a href="/" class="text-primary hover:underline">Home</a>
@@ -94,7 +94,7 @@ const faqs = [
     <div class="container max-w-3xl">
       <div class="space-y-6">
         {faqs.map((item) => (
-          <details class="bg-white p-6 rounded-lg border border-neutral-200 cursor-pointer hover:border-primary transition-colors">
+          <details class="bg-white p-6 border-2 border-ink cursor-pointer hover:border-ink transition-colors">
             <summary class="font-semibold text-neutral-900 flex justify-between items-center">
               <span>{item.q}</span>
               <span class="text-primary text-2xl leading-none">+</span>
@@ -107,10 +107,10 @@ const faqs = [
   </section>
 
   <!-- CTA -->
-  <section class="py-20 bg-neutral-50">
+  <section class="py-20 bg-paper">
     <div class="container text-center">
       <h2 class="text-4xl font-bold mb-4">Still have questions?</h2>
-      <p class="text-xl text-neutral-600 mb-8">Book a free 30-minute audit. We'll answer anything you have.</p>
+      <p class="text-xl text-neutral-600 mb-8">Book a free audit. We'll answer anything you have.</p>
       <a href="/contact" class="btn-primary">Schedule Your Audit</a>
     </div>
   </section>
