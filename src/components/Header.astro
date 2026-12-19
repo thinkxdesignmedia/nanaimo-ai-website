@@ -1,48 +1,50 @@
 ---
 const menuItems = [
-  { label: 'Services', href: '/services/' },
-  { label: 'Resources', href: '/resources/' },
-  { label: 'Pricing', href: '/pricing/' },
-  { label: 'About', href: '/about/' },
-  { label: 'FAQ', href: '/faq/' },
+  { n: '01', label: 'Services', href: '/services/' },
+  { n: '02', label: 'Journal', href: '/resources/' },
+  { n: '03', label: 'Pricing', href: '/pricing/' },
+  { n: '04', label: 'About', href: '/about/' },
+  { n: '05', label: 'FAQ', href: '/faq/' },
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-neutral-200/70 bg-white/80 backdrop-blur-md">
-  <nav class="container flex h-16 items-center justify-between" aria-label="Main">
-    <a href="/" class="flex items-center gap-2 text-lg font-bold text-neutral-900 no-underline">
-      <span class="inline-block h-7 w-7 rounded-lg bg-primary" aria-hidden="true"></span>
-      NanaimoAI
+<header class="sticky top-0 z-50 border-b-2 border-ink bg-paper">
+  <nav class="container flex h-20 items-center justify-between gap-6" aria-label="Main">
+    <a href="/" class="flex items-center gap-3 no-underline decoration-0">
+      <span class="grid h-10 w-10 place-items-center bg-signal font-bold text-ink" aria-hidden="true">N</span>
+      <span class="text-xl font-bold tracking-tight text-ink">NanaimoAI</span>
     </a>
 
-    <div class="hidden items-center gap-7 md:flex">
+    <ul class="hidden items-center gap-8 lg:flex">
       {menuItems.map((item) => (
-        <a href={item.href} class="text-sm font-medium text-neutral-600 no-underline hover:text-neutral-900 transition-colors">
-          {item.label}
-        </a>
+        <li>
+          <a href={item.href} class="group inline-flex items-baseline gap-2 font-medium text-ink no-underline decoration-0 hover:underline hover:decoration-signal hover:decoration-2">
+            <span class="font-mono text-[11px] text-neutral-500 group-hover:text-signal">{item.n}</span>
+            {item.label}
+          </a>
+        </li>
       ))}
-    </div>
+    </ul>
 
     <div class="flex items-center gap-3">
-      <a href="/contact/" class="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">Book Free Audit</a>
+      <a href="/contact/" class="btn-primary hidden !px-5 !py-3 text-sm md:inline-flex">Book free audit</a>
 
-      <details class="group md:hidden">
-        <summary class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100" aria-label="Open menu">
-          <svg class="h-6 w-6 group-open:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg class="hidden h-6 w-6 group-open:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
-          </svg>
+      <details class="group lg:hidden">
+        <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center border-2 border-ink bg-white" aria-label="Open menu">
+          <span class="relative block h-3.5 w-5">
+            <span class="absolute left-0 top-0 block h-0.5 w-5 bg-ink transition group-open:top-1.5 group-open:rotate-45"></span>
+            <span class="absolute left-0 bottom-0 block h-0.5 w-5 bg-ink transition group-open:bottom-1.5 group-open:-rotate-45"></span>
+          </span>
         </summary>
-        <div class="absolute inset-x-0 top-16 border-b border-neutral-200 bg-white shadow-card">
+        <div class="absolute inset-x-0 top-20 border-b-2 border-ink bg-paper">
           <div class="container flex flex-col py-4">
             {menuItems.map((item) => (
-              <a href={item.href} class="rounded-lg px-3 py-3 text-base font-medium text-neutral-800 no-underline hover:bg-neutral-100">
+              <a href={item.href} class="flex items-baseline gap-4 border-t border-neutral-300 py-4 text-2xl font-bold text-ink no-underline decoration-0">
+                <span class="font-mono text-xs text-signal">{item.n}</span>
                 {item.label}
               </a>
             ))}
-            <a href="/contact/" class="btn-primary mt-3">Book Free Audit</a>
+            <a href="/contact/" class="btn-primary mt-6">Book free audit</a>
           </div>
         </div>
       </details>

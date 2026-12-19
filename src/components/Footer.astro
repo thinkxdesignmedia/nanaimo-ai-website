@@ -2,55 +2,44 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-24 bg-ink text-neutral-400">
-  <div class="container py-16">
-    <div class="grid grid-cols-1 gap-12 md:grid-cols-4">
-      <div class="md:col-span-1">
-        <p class="text-lg font-bold text-white">NanaimoAI</p>
-        <p class="mt-3 text-sm leading-relaxed">
-          AI consulting and automation for Nanaimo and Vancouver Island businesses.
-        </p>
-      </div>
+<footer class="mt-0 border-t-2 border-ink bg-ink text-paper">
+  <div class="container pt-20 pb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">Nanaimo &amp; Vancouver Island, BC</p>
 
-      <div>
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Services</h2>
-        <ul class="space-y-3 text-sm">
-          <li><a href="/services/automation/" class="text-neutral-400 no-underline hover:text-white">AI Automation</a></li>
-          <li><a href="/services/chatbots/" class="text-neutral-400 no-underline hover:text-white">AI Chatbots</a></li>
-          <li><a href="/services/trades/" class="text-neutral-400 no-underline hover:text-white">AI for Trades</a></li>
-          <li><a href="/services/professional-services/" class="text-neutral-400 no-underline hover:text-white">Professional Services</a></li>
-        </ul>
-      </div>
+    <div class="mt-8 grid gap-12 md:grid-cols-12">
+      <p class="text-4xl font-bold leading-[0.95] tracking-tight md:col-span-7 md:text-6xl">
+        Fewer hours on <span class="text-signal">repeat work.</span>
+      </p>
 
-      <div>
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Resources</h2>
-        <ul class="space-y-3 text-sm">
-          <li><a href="/resources/" class="text-neutral-400 no-underline hover:text-white">Blog</a></li>
-          <li><a href="/pricing/" class="text-neutral-400 no-underline hover:text-white">Pricing Guide</a></li>
-          <li><a href="/faq/" class="text-neutral-400 no-underline hover:text-white">FAQ</a></li>
-          <li><a href="/about/" class="text-neutral-400 no-underline hover:text-white">About</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Contact</h2>
-        <p class="text-sm leading-relaxed">
-          [YOUR_PHONE]<br />
-          [YOUR_EMAIL]<br />
-          Nanaimo &amp; Vancouver Island, BC
-        </p>
+      <div class="grid grid-cols-2 gap-8 text-sm md:col-span-5">
+        <div>
+          <p class="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-neutral-400">Services</p>
+          <ul class="space-y-2">
+            <li><a href="/services/automation/" class="text-paper decoration-signal">Automation</a></li>
+            <li><a href="/services/chatbots/" class="text-paper decoration-signal">Chatbots</a></li>
+            <li><a href="/services/trades/" class="text-paper decoration-signal">Trades</a></li>
+            <li><a href="/services/professional-services/" class="text-paper decoration-signal">Professional services</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-neutral-400">Company</p>
+          <ul class="space-y-2">
+            <li><a href="/resources/" class="text-paper decoration-signal">Journal</a></li>
+            <li><a href="/pricing/" class="text-paper decoration-signal">Pricing</a></li>
+            <li><a href="/about/" class="text-paper decoration-signal">About</a></li>
+            <li><a href="/faq/" class="text-paper decoration-signal">FAQ</a></li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="mt-14 flex flex-col gap-4 border-t border-neutral-800 pt-8 text-xs md:flex-row md:items-center md:justify-between">
-      <p>&copy; {currentYear} NanaimoAI. All rights reserved.</p>
+    <div class="mt-16 flex flex-col gap-4 border-t border-neutral-700 pt-6 font-mono text-xs text-neutral-400 md:flex-row md:items-center md:justify-between">
+      <p>&copy; {currentYear} NanaimoAI. [YOUR_PHONE] · [YOUR_EMAIL]</p>
       <div class="flex gap-6">
-        <a href="/privacy/" class="text-neutral-400 no-underline hover:text-white">Privacy Policy</a>
-        <a href="/terms/" class="text-neutral-400 no-underline hover:text-white">Terms of Service</a>
+        <a href="/privacy/" class="text-neutral-300 decoration-signal">Privacy</a>
+        <a href="/terms/" class="text-neutral-300 decoration-signal">Terms</a>
+        <span>Website by <a href="https://thinkxdesign.com" rel="noopener" class="text-neutral-300 decoration-signal">Think X Design Media</a></span>
       </div>
     </div>
-    <p class="mt-4 text-xs">
-      Website by <a href="https://thinkxdesign.com" rel="noopener" class="text-neutral-300 underline underline-offset-2 hover:text-white">Think X Design Media</a>
-    </p>
   </div>
 </footer>

@@ -19,24 +19,33 @@ const schema = {
 };
 
 const services = [
-  { href: '/services/automation/', title: 'Workflow Automation', body: 'Cut manual data entry, approvals, and handoffs. We connect your tools so information moves without someone retyping it.' },
-  { href: '/services/chatbots/', title: 'AI Chatbots & Customer Service', body: 'Answer common questions around the clock, qualify leads, and book appointments. Your team takes the calls that need a person.' },
-  { href: '/services/trades/', title: 'AI for Trades & Construction', body: 'Dispatch, quoting, and site documentation. Get more jobs done without adding office headcount.' },
-  { href: '/services/professional-services/', title: 'Professional Services', body: 'Contract review, due diligence, and client intake for law, accounting, and real estate offices. Less admin, more billable time.' },
+  { no: 'WO-01', href: '/services/automation/', title: 'Workflow automation', body: 'Data entry, approvals, and handoffs between your tools, so information moves without someone retyping it.' },
+  { no: 'WO-02', href: '/services/chatbots/', title: 'Chatbots and customer replies', body: 'Answer the routine questions at any hour, qualify leads, and book appointments. People take the calls that need them.' },
+  { no: 'WO-03', href: '/services/trades/', title: 'Trades and construction', body: 'Dispatch, quote drafts, and site paperwork. More jobs done without adding office headcount.' },
+  { no: 'WO-04', href: '/services/professional-services/', title: 'Law, accounting, real estate', body: 'Intake, document review, and follow-up. Less admin, more of the week spent on billable work.' },
 ];
 
-const steps = [
-  { n: '01', title: 'Free AI audit', body: 'We review how work moves through your office, find the high-impact targets, and scope a pilot.' },
-  { n: '02', title: 'Pilot on one workflow', body: 'We build and test on your smallest, safest workflow first, so you prove the return before anything rolls out.' },
-  { n: '03', title: 'Scale and manage', body: 'Roll out across the team, watch performance, and adjust based on what the numbers show.' },
+const route = [
+  { n: '1', title: 'Audit', body: 'We walk through how work moves in your office and rank the tasks worth automating. Free, and you keep the notes.' },
+  { n: '2', title: 'Pilot', body: 'One workflow, the smallest safe one. We measure hours and errors before anything else is touched.' },
+  { n: '3', title: 'Run', body: 'Roll out what worked, hand over the documentation, and review the numbers again at 90 days.' },
+];
+
+const promises = [
+  'We won\'t quote a number before we\'ve seen the work.',
+  'We won\'t show testimonials or results we can\'t prove.',
+  'We won\'t train public models on your information.',
+  'You keep the workflows, the documentation, and the data.',
 ];
 
 const faqs = [
-  { q: 'Will AI replace my staff?', a: 'No. AI handles the repetitive tasks your team dislikes, like data entry, scheduling, and follow-ups. That frees people for work that needs judgment. The goal is for your best people to spend more of their week on the work that needs them.' },
-  { q: 'How much does this cost?', a: 'It depends on scope. A simple automation might be $8–15K, and a full workflow overhaul including training could be $30–50K+. Payback depends on the task. The pricing guide shows how to work out your own number.', link: { href: '/pricing/', label: 'See the full pricing guide' } },
-  { q: 'What if it doesn\'t work?', a: 'We pilot on low-risk workflows first. If the pilot doesn\'t deliver measurable time or cost savings, we adjust or stop before full rollout.' },
-  { q: 'What about privacy and data security?', a: 'We design every project around BC\'s privacy law (PIPA). Where your data is stored is decided with you during the audit. We don\'t sell data or train models on your information.', link: { href: '/resources/ai-pipa-privacy-bc/', label: 'Read our PIPA guide' } },
+  { q: 'Will AI replace my staff?', a: 'No. It takes the repetitive work your team dislikes, like data entry, scheduling, and follow-ups, so people can spend their week on the work that needs judgment.' },
+  { q: 'How much does this cost?', a: 'It depends on scope. A simple automation might be $8–15K. A full workflow overhaul with training could be $30–50K or more. Payback depends on the task.', link: { href: '/pricing/', label: 'See the pricing guide' } },
+  { q: 'What if the pilot doesn\'t work?', a: 'We pilot on a low-risk workflow first. If it doesn\'t save measurable time or cost, we adjust or stop before any full rollout.' },
+  { q: 'What about privacy?', a: 'We design around BC\'s privacy law (PIPA). Where your data is stored is decided with you during the audit.', link: { href: '/resources/ai-pipa-privacy-bc/', label: 'Read the PIPA guide' } },
 ];
+
+const marquee = ['Dispatch', 'Quote drafts', 'Intake forms', 'Invoice reminders', 'Receipts', 'Weekly reports', 'Booking replies', 'Document review'];
 ---
 
 <Layout
@@ -44,147 +53,244 @@ const faqs = [
   description="Stop wasting time on manual work. Get a free AI audit for your Nanaimo business. See how automation can save hours and cut costs."
   schema={schema}
 >
-  <!-- Hero -->
-  <section class="hero-bg relative overflow-hidden">
-    <div class="container grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <p class="eyebrow">AI consulting for Nanaimo &amp; Vancouver Island</p>
-        <h1 class="max-w-2xl">Stop wasting hours on work AI can do</h1>
-        <p class="lead mb-10 max-w-xl">
-          Nanaimo businesses are automating the manual work that eats their week, cutting operating costs, and freeing their teams for the work that matters. Start with a free audit and see what's possible for yours.
-        </p>
-        <div class="flex flex-col gap-3 sm:flex-row">
-          <a href="#contact-form" class="btn-primary">Book free audit</a>
-          <a href="#how-it-works" class="btn-secondary">See how it works</a>
-        </div>
-      </div>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="container pt-16 pb-20 md:pt-24 md:pb-28">
+      <p class="kicker mb-8">AI for Nanaimo &amp; Vancouver Island</p>
 
-      <aside class="lg:col-span-5">
-        <div class="card">
-          <p class="text-sm font-semibold uppercase tracking-wider text-accent">What you get</p>
-          <ul class="mt-4 space-y-4 text-neutral-800">
-            <li class="flex gap-3"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary"></span>A walk-through of where time goes in your office</li>
-            <li class="flex gap-3"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary"></span>A ranked list of the tasks worth automating first</li>
-            <li class="flex gap-3"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary"></span>A realistic scope and cost for a first pilot</li>
-          </ul>
-          <a href="#contact-form" class="btn-primary mt-8 w-full">Request your audit</a>
+      <div class="grid gap-14 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <h1>Your week, <span class="text-signal">itemized.</span></h1>
+          <p class="lead max-w-xl">
+            Most of the hours in a small office go to work a system could handle: retyping, chasing, copying, reminding. We find those hours, show you the math, and automate the ones that pay back.
+          </p>
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#contact-form" class="btn-primary">Book free audit</a>
+            <a href="#ledger" class="btn-secondary">Run your numbers</a>
+          </div>
         </div>
-      </aside>
+
+        <!-- Hours ledger -->
+        <aside id="ledger" class="lg:col-span-5 ticket !p-0 scroll-mt-28">
+          <div class="flex items-center justify-between border-b-2 border-ink bg-ink px-6 py-3 text-paper">
+            <p class="font-mono text-xs uppercase tracking-[0.14em]">Hours ledger</p>
+            <p class="font-mono text-xs text-signal">Your numbers</p>
+          </div>
+
+          <form class="space-y-7 p-6 md:p-8" onsubmit="return false" aria-label="Hours ledger calculator">
+            <div>
+              <div class="mb-2 flex items-baseline justify-between">
+                <label for="hours" class="font-semibold">Hours a week on repeat work</label>
+                <output for="hours" id="hours-out" class="font-mono text-sm">6 h</output>
+              </div>
+              <input id="hours" type="range" min="1" max="40" step="1" value="6" class="ledger-range" />
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-baseline justify-between">
+                <label for="share" class="font-semibold">Share a system could take over</label>
+                <output for="share" id="share-out" class="font-mono text-sm">40%</output>
+              </div>
+              <input id="share" type="range" min="10" max="80" step="5" value="40" class="ledger-range" />
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-baseline justify-between">
+                <label for="rate" class="font-semibold">What an hour of that time costs</label>
+                <output for="rate" id="rate-out" class="font-mono text-sm">$35</output>
+              </div>
+              <input id="rate" type="range" min="20" max="120" step="5" value="35" class="ledger-range" />
+            </div>
+
+            <div class="border-t-2 border-dashed border-ink pt-6">
+              <p class="label">Estimated back each year</p>
+              <p class="mt-2 text-5xl font-bold tracking-tight md:text-6xl" id="result-money">$4,032</p>
+              <p class="mt-2 font-semibold" id="result-hours">About 115 hours a year</p>
+              <p class="mt-6 font-mono text-xs leading-relaxed text-neutral-600" id="result-formula">
+                6 h × 40% × 48 weeks × $35/h
+              </p>
+              <p class="mt-4 text-sm text-neutral-600">These are your estimates, not a promise. We test the real number during the pilot.</p>
+            </div>
+          </form>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <!-- Principles -->
-  <section class="border-y border-neutral-200 bg-white">
-    <div class="container grid gap-8 py-14 md:grid-cols-3">
-      <div>
-        <p class="text-xl font-semibold text-neutral-900">Fixed scope</p>
-        <p class="mt-1">Agreed before we build, with no open-ended hours.</p>
-      </div>
-      <div>
-        <p class="text-xl font-semibold text-neutral-900">Pilot first</p>
-        <p class="mt-1">One workflow proves the return before anything rolls out.</p>
-      </div>
-      <div>
-        <p class="text-xl font-semibold text-neutral-900">Yours to keep</p>
-        <p class="mt-1">The system and the workflows stay with your business.</p>
-      </div>
+  <!-- MARQUEE -->
+  <section aria-hidden="true" class="overflow-hidden border-y-2 border-ink bg-signal">
+    <div class="ticker-track flex w-max animate-[ticker_32s_linear_infinite] whitespace-nowrap py-4">
+      {[...marquee, ...marquee].map((item) => (
+        <span class="flex items-center gap-8 px-8 font-bold uppercase tracking-tight text-ink text-2xl">
+          {item}<span class="h-3 w-3 bg-ink"></span>
+        </span>
+      ))}
     </div>
   </section>
 
-  <!-- Services -->
+  <!-- SERVICES: work orders -->
   <section id="services" class="section">
     <div class="container">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Services</p>
-        <h2 class="mt-0">AI built for how your business actually runs</h2>
-        <p class="lead mt-4">We find the work that costs you time and money, then build systems that keep running after launch.</p>
+      <div class="grid gap-8 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-7">
+          <p class="kicker mb-6">What we take on</p>
+          <h2 class="mt-0">Four kinds of work. Pick the one that hurts.</h2>
+        </div>
+        <p class="lead md:col-span-5">Every project starts as a work order: one task, one owner, one number you can check.</p>
       </div>
 
-      <div class="mt-14 grid gap-6 md:grid-cols-2">
-        {services.map((s) => (
-          <a href={s.href} class="card card-hover block no-underline">
-            <h3 class="mt-0 text-neutral-900">{s.title}</h3>
-            <p class="mb-6">{s.body}</p>
-            <span class="font-semibold text-primary">Learn more &rarr;</span>
+      <div class="mt-16 grid gap-0 border-2 border-ink bg-white md:grid-cols-2">
+        {services.map((s, i) => (
+          <a href={s.href} class={`group flex flex-col justify-between gap-10 p-8 md:p-10 no-underline decoration-0 transition-colors hover:bg-ink hover:text-paper ${i % 2 === 0 ? 'md:border-r-2 border-ink' : ''} ${i < 2 ? 'border-b-2 border-ink' : ''}`}>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs font-semibold text-signal">{s.no}</span>
+                <span class="font-mono text-xs opacity-60 group-hover:text-signal group-hover:opacity-100">Open &rarr;</span>
+              </div>
+              <h3 class="mt-6 text-3xl md:text-4xl group-hover:text-paper">{s.title}</h3>
+            </div>
+            <p class="mb-0 max-w-md text-lg group-hover:text-neutral-200">{s.body}</p>
           </a>
         ))}
       </div>
-
-      <div class="mt-12 text-center">
-        <a href="/services/" class="btn-secondary">View all services</a>
-      </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section id="how-it-works" class="section border-y border-neutral-200 bg-white">
+  <!-- PROCESS: route -->
+  <section id="how-it-works" class="section border-y-2 border-ink bg-ink text-paper">
     <div class="container">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Process</p>
-        <h2 class="mt-0">From audit to running automation</h2>
-      </div>
+      <p class="kicker mb-6 text-paper">How a project runs</p>
+      <h2 class="mt-0 max-w-4xl text-paper">Three steps. You can stop after any of them.</h2>
 
-      <ol class="mt-14 grid gap-10 md:grid-cols-3">
-        {steps.map((step) => (
+      <ol class="relative mt-20 grid gap-12 md:grid-cols-3">
+        <div class="absolute left-0 right-0 top-6 hidden h-0.5 bg-signal md:block" aria-hidden="true"></div>
+        {route.map((step) => (
           <li class="relative">
-            <span class="font-mono text-sm font-semibold text-accent">{step.n}</span>
-            <h3 class="mt-2 text-neutral-900">{step.title}</h3>
-            <p>{step.body}</p>
+            <span class="relative z-10 grid h-12 w-12 place-items-center bg-signal font-mono text-lg font-bold text-ink">{step.n}</span>
+            <h3 class="mt-8 text-3xl text-paper">{step.title}</h3>
+            <p class="mt-3 max-w-sm text-neutral-300">{step.body}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- PROMISES -->
   <section class="section">
-    <div class="container max-w-3xl">
-      <div class="text-center">
-        <p class="eyebrow">Questions</p>
-        <h2 class="mt-0">What Nanaimo businesses ask first</h2>
+    <div class="container grid gap-16 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="kicker mb-6">Terms, in plain words</p>
+        <h2 class="mt-0">What we won't do</h2>
+        <p class="lead">A short list, because it's the part most vendors leave out.</p>
       </div>
+      <ul class="md:col-span-7">
+        {promises.map((p, i) => (
+          <li class="flex gap-6 border-t-2 border-ink py-7 last:border-b-2">
+            <span class="font-mono text-sm font-semibold text-signal">0{i + 1}</span>
+            <span class="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">{p}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
-      <div class="mt-12 space-y-4">
+  <!-- FAQ: ledger rows -->
+  <section class="section border-t-2 border-ink">
+    <div class="container grid gap-16 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="kicker mb-6">Questions</p>
+        <h2 class="mt-0">Asked most often</h2>
+      </div>
+      <div class="md:col-span-8">
         {faqs.map((f) => (
-          <details class="group rounded-2xl border border-neutral-200 bg-white p-6 shadow-card open:shadow-lift">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-neutral-900">
+          <details class="group border-t-2 border-ink last:border-b-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-xl font-semibold tracking-tight md:text-2xl">
               {f.q}
-              <span class="text-primary transition group-open:rotate-45 text-2xl leading-none" aria-hidden="true">+</span>
+              <span class="font-mono text-2xl text-signal transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
-            <p class="mb-0 mt-4">
+            <p class="max-w-2xl pb-7 text-lg text-neutral-700">
               {f.a}
               {f.link && <> <a href={f.link.href}>{f.link.label}</a>.</>}
             </p>
           </details>
         ))}
       </div>
-
-      <div class="mt-12 text-center">
-        <a href="/faq/" class="btn-secondary">See all FAQs</a>
-      </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact-form" class="section border-t border-neutral-200 bg-white">
-    <div class="container grid gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">Free audit</p>
-        <h2 class="mt-0">Tell us where the time goes</h2>
-        <p class="lead">Describe your biggest bottleneck. We'll reply with a tailored roadmap and the next step, usually within two business days.</p>
-        <p class="mt-6 text-sm text-neutral-500">Built for Nanaimo and Vancouver Island businesses, including construction, law, retail, accounting, and small manufacturing.</p>
+  <!-- CONTACT: intake slip -->
+  <section id="contact-form" class="section pt-0">
+    <div class="container grid gap-14 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="kicker mb-6">Free audit</p>
+        <h2 class="mt-0">Tell us where the hours go.</h2>
+        <p class="lead">Describe the bottleneck in a sentence or two. We reply with a plan and the next step, usually within two business days.</p>
+        <p class="mt-8 font-mono text-xs uppercase tracking-[0.12em] text-neutral-600">Nanaimo · Lantzville · Parksville · Ladysmith</p>
       </div>
-      <div class="lg:col-span-7">
+      <div class="ticket md:col-span-7 !p-6 md:!p-10">
         <ContactForm />
       </div>
     </div>
   </section>
-
-  <section class="container pb-24">
-    <div class="cta-section">
-      <h2 class="mt-0 text-white">Ready to get your team's time back?</h2>
-      <p class="mx-auto mb-8 max-w-xl text-lg text-neutral-300">Start with a conversation. You'll leave with concrete next steps and a realistic timeline.</p>
-      <a href="#contact-form" class="btn-primary bg-white text-ink hover:bg-neutral-100">Book your free audit</a>
-    </div>
-  </section>
 </Layout>
+
+<style>
+  .ledger-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, #16140f var(--fill, 20%), #cfc6b3 var(--fill, 20%));
+    outline: none;
+  }
+  .ledger-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #ff5b1f;
+    border: 2px solid #16140f;
+    cursor: pointer;
+  }
+  .ledger-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #ff5b1f;
+    border: 2px solid #16140f;
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .ledger-range:focus-visible { outline: 2px solid #ff5b1f; outline-offset: 4px; }
+</style>
+
+<script>
+  const hours = document.getElementById('hours') as HTMLInputElement;
+  const share = document.getElementById('share') as HTMLInputElement;
+  const rate = document.getElementById('rate') as HTMLInputElement;
+  const money = document.getElementById('result-money');
+  const hoursOut = document.getElementById('result-hours');
+  const formula = document.getElementById('result-formula');
+  const WEEKS = 48;
+
+  const fmtMoney = (n: number) => '$' + Math.round(n).toLocaleString('en-CA');
+
+  function paint(input: HTMLInputElement) {
+    const pct = ((+input.value - +input.min) / (+input.max - +input.min)) * 100;
+    input.style.setProperty('--fill', pct + '%');
+  }
+
+  function update() {
+    const h = +hours.value, s = +share.value, r = +rate.value;
+    document.getElementById('hours-out')!.textContent = h + ' h';
+    document.getElementById('share-out')!.textContent = s + '%';
+    document.getElementById('rate-out')!.textContent = '$' + r;
+    [hours, share, rate].forEach(paint);
+
+    const annualHours = h * (s / 100) * WEEKS;
+    if (money) money.textContent = fmtMoney(annualHours * r);
+    if (hoursOut) hoursOut.textContent = `About ${Math.round(annualHours)} hours a year`;
+    if (formula) formula.textContent = `${h} h × ${s}% × ${WEEKS} weeks × $${r}/h`;
+  }
+
+  [hours, share, rate].forEach((el) => el.addEventListener('input', update));
+  update();
+</script>

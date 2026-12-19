@@ -4,36 +4,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Indigo-700 keeps white text above WCAG AA. Teal is decorative only.
-        primary: '#4338ca',
-        'primary-soft': '#eef2ff',
-        accent: '#0d9488',
-        ink: '#0b1220',
+        paper: '#f2ede3',
+        ink: '#16140f',
+        signal: '#ff5b1f',   // decorative and large-type only, not body text on paper
+        pine: '#1d4a3b',     // secondary, passes AA on paper
+        primary: '#16140f',  // buttons and links use ink
+        'primary-soft': '#ffe3d6',
+        accent: '#1d4a3b',
         neutral: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
+          50: '#faf8f3',
+          100: '#f2ede3',
+          200: '#e4dccb',
+          300: '#cfc6b3',
+          400: '#a39b89',
+          500: '#7d7666',
+          600: '#5f5a4d',
+          700: '#454136',
+          800: '#2b2820',
+          900: '#16140f',
         },
       },
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12)',
-        lift: '0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 40px -16px rgba(67, 56, 202, 0.25)',
-      },
-      spacing: {
-        18: '4.5rem',
-        20: '5rem',
-        22: '5.5rem',
-        24: '6rem',
+        slab: '6px 6px 0 0 #16140f',
       },
     },
   },
