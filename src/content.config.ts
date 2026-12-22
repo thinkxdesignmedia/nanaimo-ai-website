@@ -13,6 +13,8 @@ const blog = defineCollection({
     // The service page this post funnels readers to. Must be a real route.
     serviceLink: z.string().startsWith('/'),
     serviceLabel: z.string(),
+    // Optional FAQ. Rendered visibly and emitted as FAQPage JSON-LD from the same data, so they always match.
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
     draft: z.boolean().default(false),
   }),
 });
