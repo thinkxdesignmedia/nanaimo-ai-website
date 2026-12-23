@@ -52,7 +52,7 @@ Keep the table visible to staff. The most common error isn't a wrong label on a 
 Good jobs for automation:
 
 - Turning each form submission into a time-stamped record with the unit, the category, and any photos.
-- Sending the tenant an acknowledgment that says what happens next. Only promise a response time you can keep.
+- Sending the tenant an acknowledgment that says what happens next. Only promise a response time you can keep. For a sense of how quickly a first reply matters, see [our post on speed to lead](/resources/speed-to-lead-website-forms/).
 - Sending a phone alert to the on-call person when a request contains words like "leak," "no heat," or "smell gas." The alert is a prompt for a person, not a diagnosis.
 - Showing a line on the form that says to call 911 for immediate danger.
 - Reminding the coordinator about written requests that haven't been answered.
@@ -83,6 +83,7 @@ This is an example, not a real client. Suppose a three-person office manages 40 
 - [ ] Add a line to the form: "For an emergency, call the number on your notice. Call 911 for immediate danger."
 - [ ] Keep a timestamp on every written request, and check the log each morning.
 - [ ] Have a lawyer or the Residential Tenancy Branch look over your form wording if you manage a large portfolio.
+- [ ] Write down who on your team may use the tenant data and who may not. Our [AI policy template](/resources/ai-policy-small-business/) covers the basics.
 
 If you'd like a second look at your intake process, [book a free audit](/contact/). We'll tell you what's worth automating and what should stay with your team.
 
