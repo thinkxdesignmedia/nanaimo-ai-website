@@ -71,6 +71,8 @@ Good uses for automation:
 - [ ] Write one corrective-action card for each unit, and train the closing shift on it.
 - [ ] Confirm your FOODSAFE certificate, or an equivalent, is current for the person in charge.
 
+For a broader list of repetitive tasks worth automating in a small business, see [10 tasks to automate this month](/resources/10-tasks-ai-automate-this-month/).
+
 If you'd like help setting up sensor alerts and a log that matches your written procedures, [book a free audit](/contact/). We'll show you what to automate and what your team still has to do by hand.
 
 ## Sources and last checked

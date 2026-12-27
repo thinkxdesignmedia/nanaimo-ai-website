@@ -68,6 +68,8 @@ Check any tool against those points before you rely on it:
 - [ ] Confirm that edits are logged with the person and the date.
 - [ ] Check whether you have any averaging or holiday substitution agreements that need a four-year rule.
 
+For the cost side of an automation project, see [what AI consulting costs in Canada](/resources/cost-implement-ai-small-business/). For the wider privacy duties that apply to employee and client information, see [AI and BC's PIPA](/resources/ai-pipa-privacy-bc/).
+
 If you'd like a second look at how your time records move from the crew to payroll, [book a free audit](/contact/). We'll show you where the gaps are before a payroll question comes up.
 
 ## Sources and last checked

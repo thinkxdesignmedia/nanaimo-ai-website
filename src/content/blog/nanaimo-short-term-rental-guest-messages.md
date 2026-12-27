@@ -69,6 +69,8 @@ Notice what the reply does not do. It doesn't approve the extra guest. It doesn'
 - [ ] Test the assistant with three requests you'd refuse, and confirm it routes each one to you.
 - [ ] Set a rule for how fast you reply to decisions, such as within four hours during the day.
 
+For the timing side of replies, see [our speed-to-lead guide](/resources/speed-to-lead-website-forms/). For a related setup on the trades side, see [AI chatbots for trades](/resources/ai-chatbots-trades-booking/).
+
 If you'd like help setting up a guest assistant with clear limits, [book a free audit](/contact/). We'll tell you which questions are worth automating and which ones should stay with you.
 
 ## Sources and last checked

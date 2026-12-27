@@ -66,6 +66,8 @@ If you use a tool to screen, keep a record of the criteria you set, and review t
 - [ ] Check every physical or availability requirement against the real tasks.
 - [ ] If an ad has a limit you think is a bona fide occupational requirement, get advice before you publish it.
 
+For the staff rules that should sit around any AI tool, see [our AI policy template](/resources/ai-policy-small-business/). [What AI should and shouldn't replace](/resources/ai-replace-staff-realistic/) covers the same line from the staffing side.
+
 If you'd like help setting up a job ad process that uses AI for drafting and keeps a person in the review step, [book a free audit](/contact/). We'll show you where the risk sits in your current process.
 
 ## Sources and last checked

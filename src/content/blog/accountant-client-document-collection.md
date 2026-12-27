@@ -74,6 +74,8 @@ If a client wants to destroy records before the period ends, the CRA says writte
 - [ ] Set a retention rule that starts at the end of each tax year, and flag any late returns.
 - [ ] Check whether any client has records that must be kept indefinitely.
 
+For the staff side of the same routine, see [our AI policy template](/resources/ai-policy-small-business/) and [how a spreadsheet can hold the checklist](/resources/google-sheets-automation-small-business/).
+
 If you want help designing the collection routine for your office, [book a free audit](/contact/). We'll look at where the time goes and say plainly whether a tool would help.
 
 ## Sources and last checked
