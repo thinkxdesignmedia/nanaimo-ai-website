@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import OwnNumbers from '../../components/OwnNumbers.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -29,7 +30,7 @@ const schema = {
           Let AI Handle Admin. You Focus on Billable Work.
         </h1>
         <p class="text-xl text-neutral-600 mb-8">
-          Contract review, due diligence prep, client intake, document management. AI cuts admin work by 30-40%, freeing your team to bill more hours and take on more clients.
+          Contract review, due diligence prep, client intake, document management. AI can take on the first pass, so your team spends more of the week on billable work.
         </p>
         <a href="#contact" class="btn-primary">Start Free Audit</a>
       </div>
@@ -41,7 +42,7 @@ const schema = {
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">Your Biggest Untapped Time Saving</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Professional services firms bill by the hour. Every hour spent on admin work that AI could do is an hour of forgone billable time. Most practices have 10-15 hours per week of this work sitting right there.
+        Professional services firms bill by the hour. Every hour spent on admin work that AI could do is an hour of forgone billable time.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -93,7 +94,6 @@ const schema = {
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Client data intake and standardization, tax return prep review, compliance checklist automation, audit documentation</p>
           </div>
-          <p class="text-sm text-neutral-500">Typical time saved: 8-10 hrs/week | Increase client load without adding staff</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -101,7 +101,6 @@ const schema = {
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Offer analysis, due diligence summary, contract review, closing document prep, title review automation</p>
           </div>
-          <p class="text-sm text-neutral-500">Typical time saved: 6-8 hrs/week per lawyer | Faster closes, fewer closing delays</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -109,7 +108,6 @@ const schema = {
           <div class="text-neutral-600 space-y-2 mb-4">
             <p>Proposal automation, client reporting, research summarization, time tracking, engagement documentation</p>
           </div>
-          <p class="text-sm text-neutral-500">Typical time saved: 10-12 hrs/week | Ability to serve more clients simultaneously</p>
         </div>
       </div>
     </div>
@@ -124,9 +122,8 @@ const schema = {
         <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">AI Contract Review</h3>
           <p class="text-neutral-700 mb-3">
-            Upload a contract. AI extracts key terms, flags unusual clauses, highlights risks, identifies missing sections. Lawyer reviews the AI summary instead of reading the whole contract. First pass takes 20% of the time.
+            Upload a contract. AI extracts key terms, flags unusual clauses, highlights risks, identifies missing sections. The lawyer starts from a marked-up summary and still reads the contract.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 2-4 hrs per contract | Quality: AI flags things humans miss</p>
         </div>
 
         <div class="bg-paper p-8">
@@ -134,15 +131,13 @@ const schema = {
           <p class="text-neutral-700 mb-3">
             Client fills questionnaire online. AI extracts answers, populates intake form, creates file structure, flags missing info. Your team gets a clean, standardized intake packet ready to work with.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 1-2 hrs per new client | Consistency: no missed questions</p>
         </div>
 
         <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Due Diligence Summarization</h3>
           <p class="text-neutral-700 mb-3">
-            Stack of documents for a deal. AI reads everything, creates summary of key issues, identifies gaps. Lawyers focus on strategy, not reading 50 pages of boilerplate.
+            Stack of documents for a deal. AI reads everything, creates summary of key issues, identifies gaps. Lawyers check the summary against the documents and decide what matters.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 8-12 hrs per deal | Speed: due diligence can start immediately</p>
         </div>
 
         <div class="bg-paper p-8">
@@ -150,99 +145,51 @@ const schema = {
           <p class="text-neutral-700 mb-3">
             Calendar events, document edits, email threads — AI infers billable work and pre-fills time entries. Lawyers review and approve instead of manually logging everything. Time tracking becomes effortless.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 1-2 hrs per lawyer per week | Revenue: more billable hours actually recorded</p>
         </div>
 
         <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Compliance & Audit Automation</h3>
           <p class="text-neutral-700 mb-3">
-            Compliance checklists run automatically. AI verifies file completeness, monitors deadline dates, flags if docs are missing. Compliance is continuous, not a painful annual audit prep.
+            Compliance checklists run automatically. AI verifies file completeness, monitors deadline dates, flags if docs are missing. Someone on your team still signs off.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 3-4 hrs per audit cycle | Quality: zero missed requirements</p>
         </div>
 
         <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Client Communication Automation</h3>
           <p class="text-neutral-700 mb-3">
-            Deadline reminders, "ready for review" notifications, monthly bill summaries — all sent automatically on schedule. Clients always know what's happening. No dropped follow-ups.
+            Deadline reminders, "ready for review" notifications, monthly bill summaries — all sent automatically on schedule. Your team sees what went out and when.
           </p>
-          <p class="text-sm text-neutral-500">Time saved: 2-3 hrs per week | Retention: clients feel more connected</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ROI -->
-  <section class="py-20">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-12">The Numbers That Matter</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">10-15 hrs</p>
-          <p class="text-neutral-600">Freed per lawyer per week</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">$5–15K+</p>
-          <p class="text-neutral-600">Additional revenue per lawyer annually</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">3-4 mo</p>
-          <p class="text-neutral-600">Payback period</p>
-        </div>
-      </div>
-
-      <div class="bg-paper p-8">
-        <h3 class="text-2xl font-semibold mb-4">Example: 4-Lawyer Firm</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">Current Reality</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• 4 lawyers @ $200/hr billable rate</li>
-              <li>• Each spends 10 hrs/week on admin</li>
-              <li>• Forgone revenue: 40 hrs × $200 = $8K/week</li>
-              <li>• Annual: $400K+ of billable time wasted</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">With AI</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Admin cut to 2-3 hrs/week per lawyer</li>
-              <li>• Lawyers bill 7+ extra hours per week</li>
-              <li>• Recovered revenue: 28 hrs × $200 = $5.6K/week</li>
-              <li>• Payback on $20K implementation: 3.5 weeks</li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-primary font-semibold mt-6">Year 1: $20K cost + $290K+ recovered revenue = massive win. Year 2+: pure profit.</p>
-      </div>
-    </div>
-  </section>
+  <OwnNumbers />
 
   <!-- Compliance Note -->
   <section class="py-20 bg-white">
     <div class="container">
-      <h2 class="text-4xl font-bold mb-4">Compliance & Security Built In</h2>
+      <h2 class="text-4xl font-bold mb-4">Privacy and Oversight</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Professional services require strict data handling. Our AI solutions are built with:
+        Client files need careful handling. These are the points we settle with you in writing before anything is built:
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-paper p-6">
-          <h4 class="font-semibold mb-2">✓ PIPA Compliance</h4>
-          <p class="text-neutral-700 text-sm">All data stays in Canada. No U.S. cloud providers without explicit agreement.</p>
+          <h4 class="font-semibold mb-2">Where data goes</h4>
+          <p class="text-neutral-700 text-sm">Many AI tools process data outside Canada. We tell you where yours would go, and you decide, with BC's privacy law (PIPA) in mind.</p>
         </div>
         <div class="bg-paper p-6">
-          <h4 class="font-semibold mb-2">✓ Attorney-Client Privilege</h4>
-          <p class="text-neutral-700 text-sm">AI doesn't train on your data. All information stays confidential.</p>
+          <h4 class="font-semibold mb-2">Confidentiality</h4>
+          <p class="text-neutral-700 text-sm">We choose tool settings and plans that keep your files out of model training, and you check them against your professional rules.</p>
         </div>
         <div class="bg-paper p-6">
-          <h4 class="font-semibold mb-2">✓ Audit Trails</h4>
-          <p class="text-neutral-700 text-sm">Full logging of AI decisions for compliance verification.</p>
+          <h4 class="font-semibold mb-2">Records</h4>
+          <p class="text-neutral-700 text-sm">We agree what gets logged, who can see it, and how long it's kept.</p>
         </div>
         <div class="bg-paper p-6">
-          <h4 class="font-semibold mb-2">✓ Human Oversight</h4>
-          <p class="text-neutral-700 text-sm">AI assists; humans approve. No autonomous decisions on legal matters.</p>
+          <h4 class="font-semibold mb-2">A person decides</h4>
+          <p class="text-neutral-700 text-sm">AI drafts and sorts. Your people review and approve.</p>
         </div>
       </div>
     </div>

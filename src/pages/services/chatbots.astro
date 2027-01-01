@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import OwnNumbers from '../../components/OwnNumbers.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -12,7 +13,7 @@ const schema = {
 
 <Layout
   title="AI Chatbots & Customer Service Automation | NanaimoAI"
-  description="Answer customer questions 24/7 without hiring support staff. Qualify leads, book appointments, cut support costs by 40%."
+  description="Answer customer questions 24/7 without hiring support staff. Qualify leads, book appointments, and pass the rest to your team."
   schema={schema}
 >
   <!-- Hero -->
@@ -29,7 +30,7 @@ const schema = {
           Answer Every Customer Question 24/7 Without Hiring Support Staff
         </h1>
         <p class="text-xl text-neutral-600 mb-8">
-          AI chatbots handle 70% of customer inquiries instantly. Your team gets to focus on selling and complex problems that actually need humans.
+          A chatbot answers the routine questions at any hour, so your team can spend its time on the ones that need a person.
         </p>
         <a href="#contact" class="btn-primary">Start Free Audit</a>
       </div>
@@ -85,7 +86,6 @@ const schema = {
           <p class="text-neutral-600 mb-3">
             Chatbot answers property questions, schedules viewings, qualifies buyers. Agents focus on closing deals, not fielding "Is this still available?"
           </p>
-          <p class="text-sm text-neutral-500">Saves 8-10 hrs/week | Increases showings by 20-30%</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -93,7 +93,6 @@ const schema = {
           <p class="text-neutral-600 mb-3">
             Customers get instant answers on service availability, pricing, and booking. Dispatchers focus on optimization, not phone tag.
           </p>
-          <p class="text-sm text-neutral-500">Saves 5-6 hrs/week | Fills 2-3 additional jobs/week</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -101,7 +100,6 @@ const schema = {
           <p class="text-neutral-600 mb-3">
             "Do you have this in my size?" Chatbot checks inventory in real-time, prevents cart abandonment, answers shipping questions.
           </p>
-          <p class="text-sm text-neutral-500">Saves 6-8 hrs/week | Reduces support costs 40%</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -109,7 +107,6 @@ const schema = {
           <p class="text-neutral-600 mb-3">
             Initial consultations, intake forms, fee questions all handled by the bot. Your team only talks to qualified, informed prospects.
           </p>
-          <p class="text-sm text-neutral-500">Saves 4-5 hrs/week | Improves client experience</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -117,65 +114,19 @@ const schema = {
           <p class="text-neutral-600 mb-3">
             Reservations, menu info, catering inquiries, dietary questions — chatbot handles all of it. Staff can focus on guests.
           </p>
-          <p class="text-sm text-neutral-500">Saves 3-4 hrs/week | Improves reservation capture</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ROI -->
-  <section class="py-20 bg-white">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-12">The Numbers</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">70%</p>
-          <p class="text-neutral-600">Of inquiries handled without human intervention</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">40%</p>
-          <p class="text-neutral-600">Reduction in support costs</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">24/7</p>
-          <p class="text-neutral-600">Availability for your customers</p>
-        </div>
-      </div>
-
-      <div class="bg-paper p-8">
-        <h3 class="text-2xl font-semibold mb-4">Example: Small Law Practice</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">Before Chatbot</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Admin answers 20-30 inquiry calls/emails daily</li>
-              <li>• Many are "What are your fees?" or "Can I schedule?"</li>
-              <li>• Lawyers don't get qualified leads (admin filters poorly)</li>
-              <li>• Cost: 0.5 FTE admin + lost leads</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">With Chatbot</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Chatbot answers fees, scheduling, intake forms</li>
-              <li>• Admin handles 5-8 complex inquiries only</li>
-              <li>• Lawyers get scheduled with qualified prospects</li>
-              <li>• Extra billable hours from properly qualified leads</li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-primary font-semibold mt-6">Cost: $4-8K setup, $200-400/mo maintenance. ROI: 2-3 months.</p>
-      </div>
-    </div>
-  </section>
+  <OwnNumbers />
 
   <!-- Common Questions -->
   <section class="py-20">
     <div class="container">
       <h2 class="text-4xl font-bold mb-12">Will Customers Mind Talking to a Bot?</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        No — if it's built right. Modern AI chatbots are conversational and genuinely helpful. Most customers prefer instant answers to waiting 24 hours for an email reply. They only care if the bot solves their problem.
+        Some will, which is why a person should always be easy to reach. Modern AI chatbots are conversational and genuinely helpful. What matters is whether it answers the question, and how easy it is to reach a person when it can't.
       </p>
 
       <p class="text-lg text-neutral-600 mb-8">
@@ -191,10 +142,6 @@ const schema = {
         <div class="bg-white p-6 border-2 border-ink">
           <h4 class="font-semibold mb-2">Facebook & Instagram</h4>
           <p class="text-neutral-700">Answer DMs automatically</p>
-        </div>
-        <div class="bg-white p-6 border-2 border-ink">
-          <h4 class="font-semibold mb-2">Google Business Profile</h4>
-          <p class="text-neutral-700">Field questions directly on Google</p>
         </div>
         <div class="bg-white p-6 border-2 border-ink">
           <h4 class="font-semibold mb-2">WhatsApp / SMS</h4>

@@ -61,6 +61,6 @@ Talk to a lawyer before you start if you handle health information, financial ac
 
 ## How our own forms handle this
 
-The contact form on this site sends enquiries by email and keeps a backup copy in our own storage. The [privacy policy](/privacy/) describes what is collected and why. Your office will need its own version of this, covering your tools and your clients.
+The contact form on this site sends enquiries by email and may keep a backup copy for up to 90 days. The [privacy policy](/privacy/) describes what is collected and why. Your office will need its own version of this, covering your tools and your clients.
 
 If you want a review of how your office uses AI with personal information, [book a free audit](/contact/). We'll tell you what we'd change and what we'd leave alone.

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import OwnNumbers from '../../components/OwnNumbers.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -21,7 +22,7 @@ const schema = {
 
 <Layout
   title="AI Workflow Automation for Nanaimo Businesses | NanaimoAI"
-  description="Stop manual data entry and endless approvals. Automate workflows to save your team 10-15 hours per week."
+  description="Stop manual data entry and endless approvals. Connect the tools you already use so information moves without retyping."
   schema={schema}
 >
   <!-- Hero -->
@@ -82,7 +83,7 @@ const schema = {
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">Common Workflows We Automate</h2>
       <p class="text-lg text-neutral-600 mb-12">
-        Every business has different bottlenecks. Here are ones we see repeatedly in Nanaimo businesses.
+        Every business has different bottlenecks. These are common ones in small offices.
       </p>
 
       <div class="space-y-6">
@@ -91,7 +92,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Website inquiries go straight into your CRM with contact info pre-filled. Leads are scored by value, and high-priority prospects trigger immediate notifications.
           </p>
-          <p class="text-sm text-neutral-500">Saves 3-4 hrs/week | Used by: Real estate, law, construction, trades</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -99,7 +99,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Invoices are created from time-tracking data and automatically sent. Payments are routed to the right account. Late-payment reminders go out without human touch.
           </p>
-          <p class="text-sm text-neutral-500">Saves 5-6 hrs/week | Used by: Accounting, consulting, professional services</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -107,7 +106,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             New hire data goes into payroll, benefits, team communication channels, and training schedules automatically. No chasing forms or manual data entry.
           </p>
-          <p class="text-sm text-neutral-500">Saves 2-3 hrs/new hire | Used by: All industries</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -115,7 +113,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Jobs are matched to available technicians based on location, skills, and schedule. Customers get auto-confirmations. Route optimization minimizes travel time.
           </p>
-          <p class="text-sm text-neutral-500">Saves 4-5 hrs/week | Used by: Trades, construction, delivery, field service</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -123,64 +120,12 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Data syncs across systems, reports are generated on schedule, and compliance checks run automatically. Audit trails are maintained without extra work.
           </p>
-          <p class="text-sm text-neutral-500">Saves 3-4 hrs/week | Used by: Healthcare, law, finance, regulated industries</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ROI -->
-  <section class="py-20 bg-white">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-4">Your ROI</h2>
-      <p class="text-lg text-neutral-600 mb-8">
-        Automation typically costs $8–20K depending on complexity. Payback depends on the task. The pricing guide shows how to work out your own number.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">Your hours</p>
-          <p class="text-neutral-600">Reclaimed per week</p>
-          <p class="text-sm text-neutral-500 mt-2">That's 600+ hours annually</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">Fewer</p>
-          <p class="text-neutral-600">Error reduction</p>
-          <p class="text-sm text-neutral-500 mt-2">Fewer mistakes, fewer fixes</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">3-6 mo</p>
-          <p class="text-neutral-600">Payback period</p>
-          <p class="text-sm text-neutral-500 mt-2">Profit-positive from month 4</p>
-        </div>
-      </div>
-
-      <div class="mt-12 bg-paper p-8">
-        <h3 class="text-2xl font-semibold mb-4">Example: Small HVAC Contractor (8 staff)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">Current State</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• 6 hrs/week on scheduling & dispatch</li>
-              <li>• 4 hrs/week on invoice & billing</li>
-              <li>• 2 hrs/week fixing data mistakes</li>
-              <li>• Total: ~12 hrs/week (≈ 0.3 FTE)</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">With Automation</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Scheduling & dispatch: 30 min/week (human review only)</li>
-              <li>• Invoicing: automatic + exceptions only</li>
-              <li>• Errors: nearly eliminated</li>
-              <li>• Freed capacity: enough to take 2-3 more jobs/week</li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-primary font-semibold mt-6">Cost: $12K. Payback: 3-4 months from incremental revenue alone.</p>
-      </div>
-    </div>
-  </section>
+  <OwnNumbers />
 
   <!-- Process -->
   <section class="py-20">
@@ -228,7 +173,7 @@ const schema = {
           <div>
             <h3 class="text-xl font-semibold mb-2">Pilot & Testing</h3>
             <p class="text-neutral-600">
-              We run the automation on your test data and your real workflows in parallel. Your team tests everything. We iterate until it's perfect.
+              We run the automation on your test data and your real workflows in parallel. Your team tests everything. We adjust until it holds up.
             </p>
           </div>
         </div>
@@ -254,7 +199,7 @@ const schema = {
   <section id="contact" class="py-20 bg-paper">
     <div class="container">
       <div class="max-w-3xl mx-auto">
-        <h2 class="text-4xl font-bold mb-4 text-center">Ready to Reclaim 12+ Hours a Week?</h2>
+        <h2 class="text-4xl font-bold mb-4 text-center">Ready to Get Some Hours Back?</h2>
         <p class="text-xl text-neutral-600 text-center mb-12">
           Book a free consultation. We'll audit your workflows and show you exactly what's possible.
         </p>

@@ -1,7 +1,8 @@
 ---
 // Posts to the Cloudflare Pages Function at functions/api/contact.js.
-// Replace [YOUR_TURNSTILE_SITE_KEY] with the public site key from the Turnstile dashboard.
-const TURNSTILE_SITE_KEY = '[YOUR_TURNSTILE_SITE_KEY]';
+import { config } from '../config';
+
+const TURNSTILE_SITE_KEY = config.turnstileSiteKey;
 // Only load the widget once a real key is set, so the placeholder doesn't throw in the browser.
 const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
 ---
@@ -41,8 +42,10 @@ const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
     <label for="phone" class="block text-sm font-semibold text-neutral-900 mb-2">
       Phone (Optional)
     </label>
-    <input type="tel" id="phone" name="phone" autocomplete="tel" class="form-input" placeholder="(250) 555-0123" />
+    <input type="tel" id="phone" name="phone" autocomplete="tel" class="form-input" />
   </div>
+
+  <input type="hidden" name="form_ts" value="" />
 
   <!-- Honeypot: hidden from people, bots tend to fill it in -->
   <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
@@ -61,7 +64,7 @@ const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
   <p id="contact-status" role="status" aria-live="polite" class="text-sm text-center mt-4 min-h-[1.25rem]"></p>
 
   <p class="text-xs text-neutral-500 text-center mt-4">
-    We'll review your operation and send you a tailored 3-step roadmap within 2 business days.
+    We only use your details to reply to you. See the <a href="/privacy/">privacy policy</a>.
   </p>
 </form>
 
@@ -69,6 +72,10 @@ const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('contact-status');
   const submit = document.getElementById('contact-submit') as HTMLButtonElement | null;
+
+  // Lets the server ignore bots that post the form the moment it loads.
+  const startedAt = form?.querySelector<HTMLInputElement>('input[name="form_ts"]');
+  if (startedAt) startedAt.value = String(Date.now());
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -89,13 +96,14 @@ const hasTurnstile = /^0x[A-Za-z0-9_-]+$/.test(TURNSTILE_SITE_KEY);
 
       if (response.ok && data.success) {
         form.reset();
+        if (startedAt) startedAt.value = String(Date.now());
         (window as any).turnstile?.reset();
         status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-green-700 font-semibold';
         status.textContent = data.message || 'Thank you. We will be in touch soon.';
       } else {
         (window as any).turnstile?.reset();
         status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-red-700';
-        status.textContent = data.error || 'Something went wrong. Please try again or email us directly.';
+        status.textContent = data.error || 'Something went wrong. Please try again.';
       }
     } catch {
       status.className = 'text-sm text-center mt-4 min-h-[1.25rem] text-red-700';

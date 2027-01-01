@@ -1,7 +1,7 @@
 # NanaimoAI Website — Project Guide
 
 ## What This Is
-A lead-generation website for rank-and-rent AI consulting services. Target market: Nanaimo and Vancouver Island business owners seeking AI automation. **Critical:** This site is designed to swap renters—the {{PLACEHOLDERS}} are intentional, not bugs. See "Configuration Swaps" below.
+A lead-generation website for rank-and-rent AI consulting services. Target market: Nanaimo and Vancouver Island business owners seeking AI automation. **Launch setup:** see GO-LIVE.md.
 
 ## Business Model
 **Rank-and-rent:** You build, rank for local AI keywords, then rent the leads/site to local consultants/agencies. Renters swap out business contact info and keep the site operating.
@@ -35,15 +35,10 @@ npm run deploy          # Build + deploy to Cloudflare Pages
 - `public/favicon.svg`, `site.webmanifest` — Icons + PWA manifest
 - `public/og-image.svg` — Social share default image
 
-## Configuration Swaps (For Renters)
-These placeholders exist across all `.astro` files and are NOT bugs:
-- `[YOUR_BUSINESS_NAME]` — Site operator's business name
-- `[YOUR_PHONE]` — Site operator's phone (displayed in footer, contact pages)
-- `[YOUR_EMAIL]` — Site operator's email (contact forms route here)
+## Contact details
+Set phone, email and operator name in `src/config.ts`. Empty values are hidden everywhere, so never add a placeholder. Public keys (`PUBLIC_TURNSTILE_SITE_KEY`, `PUBLIC_GA_ID`) are build variables in Cloudflare Pages.
 
-**To deploy this for a specific renter:** Search/replace these three values across `src/` before building. They appear in 10+ pages.
-
-**Why not environment variables?** Astro is a static site builder—env vars at build time are the cleanest approach. Renters update values, rebuild, redeploy. Simple.
+Don't publish savings, payback or percentage claims without a source. Service pages use `src/components/OwnNumbers.astro` instead.
 
 ## Content Strategy
 1. **Homepage** — Hero, social proof, services overview, how-it-works, FAQ preview, CTA
@@ -85,8 +80,8 @@ These placeholders exist across all `.astro` files and are NOT bugs:
 - **Frontend:** `src/components/ContactForm.astro` with honeypot + Turnstile CAPTCHA
 - **Backend:** `functions/api/contact.js` — Resend email + KV backup
 - **Flow:** User submits → Turnstile verifies → Function sends email + logs to KV → Success/error UI updates
-- **Env vars required:** `RESEND_API_KEY`, `NOTIFY_EMAIL`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_SITE_KEY`
-- **Backup:** If email fails, submission still logged to KV for manual follow-up. No leads are lost
+- **Env vars required:** `RESEND_API_KEY`, `NOTIFY_EMAIL`, `FROM_EMAIL`. Optional: see GO-LIVE.md
+- **Backup:** With a `SUBMISSIONS_KV` binding, each submission is also kept for 90 days. Without it, a failed email shows the visitor an error
 
 ## Deployment Checklist (See OWNER-ACTIONS.md for Details)
 - [ ] Update config placeholders (`[YOUR_BUSINESS_NAME]`, etc.)

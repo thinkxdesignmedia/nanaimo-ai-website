@@ -1,232 +1,113 @@
-// Cloudflare Pages Function for contact form handling
-// Uses Resend for email delivery, Turnstile for CAPTCHA, KV for backup logging
+// Cloudflare Pages Function for the contact form.
+// Needs RESEND_API_KEY, NOTIFY_EMAIL and FROM_EMAIL (an address on a domain verified in Resend).
+// Optional: NOTIFY_BCC_EMAIL, a SUBMISSIONS_KV binding for 90-day backups, and Turnstile
+// (PUBLIC_TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY, enforced only when both are set).
 
-export async function onRequest(context) {
-  if (context.request.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      status: 405,
-      headers: { 'Content-Type': 'application/json' }
-    });
-  }
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+const THANKS = 'Thank you. We have your message and will reply by email, usually within two business days.';
+const clip = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const escapeHtml = (s) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+export async function onRequest({ request, env }) {
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+
+  let form;
   try {
-    const formData = await context.request.formData();
-
-    // Extract form data
-    const name = formData.get('name')?.trim();
-    const email = formData.get('email')?.trim();
-    const business = formData.get('business')?.trim();
-    const phone = formData.get('phone')?.trim();
-    const biggestTimewaster = formData.get('biggest-timewaster')?.trim();
-    const honeypot = formData.get('website')?.trim(); // Honeypot field
-    const turnstileToken = formData.get('cf-turnstile-response');
-
-    // Timestamp
-    const timestamp = new Date().toISOString();
-    const submissionId = crypto.randomUUID();
-
-    // 1. Server-side validation
-    if (!name || !email || !biggestTimewaster) {
-      return new Response(JSON.stringify({
-        error: 'Missing required fields',
-        code: 'VALIDATION_ERROR'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // Basic email validation
-    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
-      return new Response(JSON.stringify({
-        error: 'Invalid email address',
-        code: 'INVALID_EMAIL'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // 2. Honeypot check (if filled, it's a bot)
-    if (honeypot) {
-      console.warn('Honeypot triggered for submission', submissionId);
-      // Return success to the bot to discourage retry, but don't process
-      return new Response(JSON.stringify({
-        success: true,
-        message: 'Thank you for your submission. We will contact you within 2 business hours.'
-      }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // 3. Turnstile verification
-    if (!turnstileToken) {
-      return new Response(JSON.stringify({
-        error: 'CAPTCHA validation failed',
-        code: 'TURNSTILE_MISSING'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    const turnstileVerification = await verifyTurnstile(turnstileToken, context.env);
-    if (!turnstileVerification.success) {
-      console.warn('Turnstile verification failed:', turnstileVerification);
-      return new Response(JSON.stringify({
-        error: 'CAPTCHA validation failed. Please try again.',
-        code: 'TURNSTILE_FAILED'
-      }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // 4. Prepare submission data
-    const submissionData = {
-      id: submissionId,
-      name,
-      email,
-      business: business || 'Not provided',
-      phone: phone || 'Not provided',
-      message: biggestTimewaster,
-      timestamp,
-      userAgent: context.request.headers.get('user-agent'),
-      ipCountry: context.request.cf?.country || 'Unknown'
-    };
-
-    // 5. Save to KV (backup, never lost)
-    try {
-      await context.env.SUBMISSIONS_KV.put(
-        `submission:${submissionId}`,
-        JSON.stringify(submissionData),
-        { expirationTtl: 7776000 } // 90 days
-      );
-    } catch (kvError) {
-      console.error('KV backup failed:', kvError);
-      // Continue anyway - email is primary, KV is backup
-    }
-
-    // 6. Send email via Resend
-    const emailSent = await sendEmailViaResend(submissionData, context.env);
-
-    if (!emailSent) {
-      console.error('Email delivery failed for submission', submissionId);
-      // Email failed, but we have KV backup - still return success and log for manual follow-up
-      return new Response(JSON.stringify({
-        success: false,
-        message: 'We received your submission but had a temporary email issue. We will contact you shortly.',
-        id: submissionId
-      }), {
-        status: 202, // Accepted but not fully processed
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
-    // 7. Success response
-    return new Response(JSON.stringify({
-      success: true,
-      message: 'Thank you for your submission. We will contact you within 2 business hours.',
-      id: submissionId
-    }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
-    });
-
-  } catch (error) {
-    console.error('Contact form error:', error);
-    return new Response(JSON.stringify({
-      error: 'An error occurred. Please try again.',
-      code: 'SERVER_ERROR'
-    }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    form = await request.formData();
+  } catch {
+    return json({ error: 'We could not read that form. Please try again.' }, 400);
   }
+
+  // Bots: a filled honeypot, or a form sent within 3 seconds of loading. Answer as if it worked.
+  const startedAt = Number(form.get('form_ts'));
+  if (clip(form.get('website'), 200) || (startedAt && Date.now() - startedAt < 3000)) {
+    return json({ success: true, message: THANKS });
+  }
+
+  const lead = {
+    id: crypto.randomUUID(),
+    name: clip(form.get('name'), 200).replace(/[\r\n]+/g, ' '),
+    email: clip(form.get('email'), 200),
+    business: clip(form.get('business'), 200) || 'Not provided',
+    phone: clip(form.get('phone'), 50) || 'Not provided',
+    message: clip(form.get('biggest-timewaster'), 5000),
+    timestamp: new Date().toISOString(),
+    userAgent: request.headers.get('user-agent'),
+    ipCountry: request.cf?.country || 'Unknown',
+  };
+  if (!lead.name || !lead.email || !lead.message) return json({ error: 'Please fill in your name, email and message.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return json({ error: 'Please check your email address.' }, 400);
+
+  if (env.PUBLIC_TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET_KEY) {
+    const token = form.get('cf-turnstile-response');
+    if (!token || !(await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY))) {
+      return json({ error: 'The spam check did not pass. Please try again.' }, 400);
+    }
+  }
+
+  let saved = false;
+  if (env.SUBMISSIONS_KV) {
+    try {
+      await env.SUBMISSIONS_KV.put(`submission:${lead.id}`, JSON.stringify(lead), { expirationTtl: 7776000 });
+      saved = true;
+    } catch (err) {
+      console.error('KV backup failed', err);
+    }
+  }
+
+  const sent = await sendEmail(lead, env);
+  // Only say thank you when the message actually reached us somewhere.
+  if (!sent && !saved) return json({ error: 'Your message did not go through. Please try again in a few minutes.' }, 502);
+  return json({ success: true, message: THANKS, id: lead.id });
 }
 
-// Verify Turnstile token with Cloudflare
-async function verifyTurnstile(token, env) {
+async function verifyTurnstile(token, secret) {
   try {
-    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        secret: env.TURNSTILE_SECRET_KEY,
-        response: token
-      })
+      body: JSON.stringify({ secret, response: token }),
     });
-
-    const data = await response.json();
-    return { success: data.success };
-  } catch (error) {
-    console.error('Turnstile verification error:', error);
-    return { success: false };
+    return (await res.json()).success === true;
+  } catch (err) {
+    console.error('Turnstile check failed', err);
+    return false;
   }
 }
 
-// Send email via Resend API
-async function sendEmailViaResend(submissionData, env) {
-  if (!env.RESEND_API_KEY) {
-    console.warn('RESEND_API_KEY not configured');
+async function sendEmail(lead, env) {
+  const missing = ['RESEND_API_KEY', 'NOTIFY_EMAIL', 'FROM_EMAIL'].filter((k) => !env[k]);
+  if (missing.length) {
+    console.error('Contact email not configured, missing:', missing.join(', '));
     return false;
   }
-
-  const notifyEmail = env.NOTIFY_EMAIL;
-  if (!notifyEmail) {
-    console.warn('NOTIFY_EMAIL not configured');
-    return false;
-  }
-  const bccEmail = env.NOTIFY_BCC_EMAIL; // Optional second address
-
-  const emailBody = `
-New AI Audit Request
-
-Name: ${submissionData.name}
-Email: ${submissionData.email}
-Business: ${submissionData.business}
-Phone: ${submissionData.phone}
-Submission ID: ${submissionData.id}
-
-Biggest Operational Challenge:
-${submissionData.message}
-
----
-Submitted: ${submissionData.timestamp}
-Location: ${submissionData.ipCountry}
-  `.trim();
-
+  const text = [
+    'New AI audit request from nanaimoai.com', '',
+    `Name: ${lead.name}`, `Email: ${lead.email}`, `Business: ${lead.business}`, `Phone: ${lead.phone}`, '',
+    'Biggest time-waster:', lead.message, '',
+    `Sent: ${lead.timestamp}`, `Country: ${lead.ipCountry}`, `ID: ${lead.id}`,
+  ].join('\n');
   try {
-    const response = await fetch('https://api.resend.com/emails', {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: 'leads@nanaimoai.com',
-        to: notifyEmail,
-        ...(bccEmail && { bcc: bccEmail }),
-        subject: `New AI Audit Request from ${submissionData.name}`,
-        text: emailBody,
-        html: `<pre>${emailBody}</pre>`,
-        headers: {
-          'X-Submission-ID': submissionData.id
-        }
-      })
+        from: `NanaimoAI website <${env.FROM_EMAIL}>`,
+        to: env.NOTIFY_EMAIL,
+        ...(env.NOTIFY_BCC_EMAIL && { bcc: env.NOTIFY_BCC_EMAIL }),
+        reply_to: lead.email,
+        subject: `New AI audit request from ${lead.name}`,
+        text,
+        html: `<pre style="font:inherit;white-space:pre-wrap">${escapeHtml(text)}</pre>`,
+      }),
     });
-
-    if (!response.ok) {
-      const error = await response.text();
-      console.error('Resend API error:', error);
-      return false;
-    }
-
-    console.log('Email sent successfully for submission', submissionData.id);
-    return true;
-  } catch (error) {
-    console.error('Email send error:', error);
+    if (!res.ok) console.error('Resend refused the email', res.status, await res.text());
+    return res.ok;
+  } catch (err) {
+    console.error('Resend request failed', err);
     return false;
   }
 }

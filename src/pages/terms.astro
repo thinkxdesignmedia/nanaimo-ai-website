@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
 ---
 
 <Layout
@@ -16,7 +17,7 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <section class="py-20">
-    <div class="container max-w-3xl prose prose-lg">
+    <div class="container max-w-3xl post-body">
       <h2>Use of Website</h2>
       <p>
         By accessing nanaimoai.com, you agree to comply with these terms and all applicable laws. You agree not to use this site for unlawful purposes or to solicit others to do so.
@@ -65,7 +66,7 @@ import Layout from '../layouts/Layout.astro';
 
       <h2>Contact</h2>
       <p>
-        For questions about these terms, contact us at [YOUR_EMAIL] or [YOUR_PHONE].
+        For questions about these terms, use the <a href="/contact/">contact form</a>{config.email && <> or email <a href={`mailto:${config.email}`}>{config.email}</a></>}.
       </p>
     </div>
   </section>

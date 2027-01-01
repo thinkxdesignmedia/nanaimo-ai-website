@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nanaimoai.com/sitemap.xml
+Sitemap: https://nanaimoai.com/sitemap-index.xml
 
 # Crawl delay (optional)
 Crawl-delay: 1

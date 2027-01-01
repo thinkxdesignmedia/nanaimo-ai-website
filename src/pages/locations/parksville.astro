@@ -1,14 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import { contactSchema } from '../../config';
+import OwnNumbers from '../../components/OwnNumbers.astro';
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "NanaimoAI - Parksville & Oceanside",
   "areaServed": "Parksville, Qualicum Beach, Oceanside, BC",
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]"
+  ...contactSchema
 };
 ---
 
@@ -31,7 +32,7 @@ const schema = {
           AI Automation for Parksville, Qualicum Beach & Oceanside
         </h1>
         <p class="text-xl text-neutral-600 mb-8">
-          Tourism season is chaos. AI automation helps hospitality, retail, and service businesses handle the rush without hiring seasonal staff.
+          Tourism season is chaos. AI automation helps hospitality, retail, and service businesses take some of the pressure off in the busy months.
         </p>
         <a href="#contact" class="btn-primary">Book Free Audit</a>
       </div>
@@ -43,14 +44,14 @@ const schema = {
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">AI for Tourism & Hospitality Season</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Summer tourism season can make or break your year. But it also creates operational chaos: reservation overload, customer service bottlenecks, staffing crunch. AI handles the surge without requiring seasonal hiring.
+        Summer tourism season can make or break your year. But it also creates operational chaos: reservation overload, customer service bottlenecks, staffing crunch. Automation can take the routine questions and bookings so your staff have time for guests.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="bg-paper p-8">
           <h3 class="text-xl font-semibold mb-3">Hotels & Resorts</h3>
           <p class="text-neutral-700">
-            Chatbots handle availability questions, booking confirmations, and guest support requests. Staff focuses on premium experiences, not fielding 100 phone calls per day.
+            Chatbots handle availability questions, booking confirmations, and guest support requests. Staff spend more time with the guests in front of them.
           </p>
         </div>
 
@@ -82,23 +83,20 @@ const schema = {
           <p class="text-neutral-700 mb-3">
             "Where's the nearest beach?" "Do you have availability?" "How late are you open?" AI chatbot answers instantly in the middle of the night. Guests feel taken care of. Staff can sleep.
           </p>
-          <p class="text-sm text-neutral-500">Typical impact: 30–40% reduction in late-night inquiry emails</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Reservation & Booking Automation</h3>
           <p class="text-neutral-700 mb-3">
-            Customers book online without calling. Confirmation emails go out automatically. Follow-ups on no-shows happen without staff touch. Peak-season coordination is painless.
+            Customers book online without calling. Confirmation emails go out automatically. Follow-ups on no-shows happen without staff touch. A person handles the exceptions.
           </p>
-          <p class="text-sm text-neutral-500">Typical impact: 20–30% more bookings captured, fewer no-shows</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Inventory & Stock Lookup</h3>
           <p class="text-neutral-700 mb-3">
-            "Do you have this in medium?" Chatbot checks live inventory and ships within 24 hours. Real-time visibility means no overselling and fewer "sorry, we're out" conversations.
+            "Do you have this in medium?" A chatbot connected to your stock list can answer straight away, which means fewer "sorry, we're out" conversations.
           </p>
-          <p class="text-sm text-neutral-500">Typical impact: 15–20% increase in online sales from instant availability confirmation</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -106,73 +104,26 @@ const schema = {
           <p class="text-neutral-700 mb-3">
             Peak season staff are scheduled optimally based on predicted demand. Shift swaps are coordinated automatically. No more scheduling conflicts or understaffed shifts.
           </p>
-          <p class="text-sm text-neutral-500">Typical impact: 10–15% labor cost savings on peak-season scheduling</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Multi-Language Customer Support</h3>
           <p class="text-neutral-700 mb-3">
-            International tourists don't all speak English. AI chatbot handles French, Spanish, German, Mandarin. Your hotel serves the world.
+            International tourists don't all speak English. A chatbot can reply in the visitor's language, and pass the conversation to your staff when it matters.
           </p>
-          <p class="text-sm text-neutral-500">Typical impact: 30–40% reduction in language barrier complaints</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ROI -->
-  <section class="py-20 bg-white">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-12">Peak Season ROI</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">40%</p>
-          <p class="text-neutral-600">Reduction in customer support emails</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">25%</p>
-          <p class="text-neutral-600">More bookings captured automatically</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">$5–15K</p>
-          <p class="text-neutral-600">Typical summer season savings</p>
-        </div>
-      </div>
-
-      <div class="bg-paper p-8">
-        <h3 class="text-2xl font-semibold mb-4">Example: Parksville Resort (60 rooms)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">Peak Season Reality</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• 50+ guest inquiries per day in summer</li>
-              <li>• 2 staff members fielding calls/emails</li>
-              <li>• Many calls missed due to volume</li>
-              <li>• Reservations scattered across platforms</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">With AI Automation</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Chatbot handles 80% of inquiries</li>
-              <li>• Staff focuses on quality guest experience</li>
-              <li>• Zero missed bookings</li>
-              <li>• Unified reservation system</li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-primary font-semibold mt-6">Cost: $8–12K setup. Benefit: $12–18K summer season + higher satisfaction = immediate ROI.</p>
-      </div>
-    </div>
-  </section>
+  <OwnNumbers />
 
   <!-- Year-Round -->
   <section class="py-20">
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">AI Isn't Just for Summer Season</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Off-season is your chance to optimize. Automation builds foundations that work year-round, but pay for themselves during peak season.
+        Off-season is your chance to optimize. What you set up in the quiet months is there when it gets busy.
       </p>
 
       <div class="space-y-4">
@@ -186,7 +137,7 @@ const schema = {
         </div>
         <div class="bg-white p-6 border-2 border-ink">
           <h3 class="font-semibold text-neutral-900 mb-2">Summer: Perform</h3>
-          <p class="text-neutral-700 text-sm">Your automated systems handle the volume. You capture every booking, serve every guest, maintain margins.</p>
+          <p class="text-neutral-700 text-sm">Your automated systems handle the volume. Your staff handle the calls and guests that need a person.</p>
         </div>
       </div>
     </div>

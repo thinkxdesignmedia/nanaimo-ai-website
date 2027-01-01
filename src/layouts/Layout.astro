@@ -2,6 +2,7 @@
 import '../styles/globals.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { config } from '../config';
 
 interface Props {
   title: string;
@@ -11,8 +12,8 @@ interface Props {
   schema?: any;
 }
 
-// Owner sets this at deploy time. Analytics stays off until it's a real G- ID.
-const GA_ID = '[YOUR_GA_MEASUREMENT_ID]';
+// Set PUBLIC_GA_ID in Cloudflare Pages. Analytics stays off until it's a real G- ID.
+const GA_ID = config.gaId;
 const hasGA = /^G-[A-Z0-9]+$/.test(GA_ID);
 
 const { title, description, canonical, ogImage = 'https://nanaimoai.com/og-default.png', schema } = Astro.props;

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' });
+const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
 
 <Layout
@@ -30,7 +30,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month:
     <div class="container">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         {posts.map((post) => (
-          <a href={`/resources/${post.id}`} class="block bg-white p-8 border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
+          <a href={`/resources/${post.id}/`} class="block bg-white p-8 border border-neutral-200 rounded-xl hover:border-primary hover:shadow-lg transition-all">
             <p class="text-sm font-semibold text-primary uppercase tracking-wide mb-2">{post.data.category}</p>
             <h2 class="text-2xl font-semibold mb-3 text-neutral-900 mt-0">{post.data.title}</h2>
             <p class="text-neutral-600 mb-4">{post.data.description}</p>
@@ -44,7 +44,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month:
   <section class="py-16 bg-white border-y border-neutral-200">
     <div class="container text-center">
       <h2 class="text-3xl font-bold mb-4">Have a specific task in mind?</h2>
-      <p class="text-lg text-neutral-600 mb-8">The guides are general. A audit is specific to your office.</p>
+      <p class="text-lg text-neutral-600 mb-8">The guides are general. An audit is specific to your office.</p>
       <a href="/contact/" class="btn-primary">Book the free audit</a>
     </div>
   </section>

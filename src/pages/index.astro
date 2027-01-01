@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { contactSchema } from '../config';
 
 const schema = {
   "@context": "https://schema.org",
@@ -8,14 +9,12 @@ const schema = {
   "name": "NanaimoAI",
   "description": "AI consulting and automation services for Nanaimo and Vancouver Island businesses",
   "url": "https://nanaimoai.com",
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]",
+  ...contactSchema,
   "areaServed": [
     { "@type": "City", "name": "Nanaimo" },
     { "@type": "Region", "name": "Vancouver Island" },
     { "@type": "State", "name": "British Columbia" }
-  ],
-  "priceRange": "$$$"
+  ]
 };
 
 const services = [

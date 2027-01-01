@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import { contactSchema } from '../../config';
 
 const schema = {
   "@context": "https://schema.org",
@@ -12,8 +13,7 @@ const schema = {
     "addressLocality": "Nanaimo",
     "addressRegion": "BC"
   },
-  "telephone": "[YOUR_PHONE]",
-  "email": "[YOUR_EMAIL]"
+  ...contactSchema
 };
 ---
 
@@ -48,28 +48,28 @@ const schema = {
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">Why AI Now for Nanaimo Businesses?</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Nanaimo's business environment is changing fast. Labor is tighter. Customers expect faster responses. Margins are tighter than ever. AI automation isn't a luxury anymore—it's competitive necessity.
+        Small offices here deal with the same three things: too much admin, slow replies, and not enough people to go around. Automation can help with each of them, one task at a time.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div class="bg-paper p-8">
-          <h3 class="text-xl font-semibold mb-3">Nanaimo Has Labor Shortage</h3>
+          <h3 class="text-xl font-semibold mb-3">Hiring Takes Time</h3>
           <p class="text-neutral-700">
-            You can't find enough staff at any price. AI handles the work your team shouldn't be doing, making existing people 30–50% more productive.
+            When a position sits open, the admin still has to get done. Automating the repetitive part gives the people you have some of their week back.
           </p>
         </div>
 
         <div class="bg-paper p-8">
-          <h3 class="text-xl font-semibold mb-3">Your Competitors Don't Have AI Yet</h3>
+          <h3 class="text-xl font-semibold mb-3">Start With One Task</h3>
           <p class="text-neutral-700">
-            First-mover advantage is real. The Nanaimo business that optimizes first owns their category. Act now before the bigger players move in.
+            You don't need a company-wide plan. Pick one repetitive job, test it on real work, and keep it only if it earns its place.
           </p>
         </div>
 
         <div class="bg-paper p-8">
-          <h3 class="text-xl font-semibold mb-3">Your Customers Expect 24/7</h3>
+          <h3 class="text-xl font-semibold mb-3">Questions Come In After Hours</h3>
           <p class="text-neutral-700">
-            Your 9-to-5 won't cut it anymore. AI chatbots answer questions at 2am. Automation never sleeps. You match big-business service at small-business cost.
+            A chatbot can answer hours, pricing and booking questions when the office is closed, and leave the rest for your team in the morning.
           </p>
         </div>
       </div>
@@ -79,7 +79,7 @@ const schema = {
   <!-- Industries -->
   <section class="py-20">
     <div class="container">
-      <h2 class="text-4xl font-bold mb-12">We Work With Nanaimo's Key Industries</h2>
+      <h2 class="text-4xl font-bold mb-12">Who We Can Help in Nanaimo</h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <a href="/services/trades" class="block p-8 bg-white border-2 border-ink hover:border-ink hover:shadow-slab transition-all">
@@ -122,9 +122,9 @@ const schema = {
             </div>
           </div>
           <div>
-            <h3 class="text-xl font-semibold mb-2">We Know Nanaimo's Economy</h3>
+            <h3 class="text-xl font-semibold mb-2">We're Local</h3>
             <p class="text-neutral-700">
-              Your margin structure, your labor situation, your customer base. A consultant from Vancouver doesn't have this context.
+              We're on the Island too, so we understand the trades, the offices and the busy seasons here.
             </p>
           </div>
         </div>
@@ -138,7 +138,7 @@ const schema = {
           <div>
             <h3 class="text-xl font-semibold mb-2">No Time Zone Issues</h3>
             <p class="text-neutral-700">
-              We're here. Call us. Meet with us. Problem-solving is face-to-face when it counts.
+              We keep the same hours you do, and we can meet in person when it helps.
             </p>
           </div>
         </div>
@@ -152,7 +152,7 @@ const schema = {
           <div>
             <h3 class="text-xl font-semibold mb-2">Long-Term Partnership</h3>
             <p class="text-neutral-700">
-              We're building a reputation in Nanaimo. We have skin in the game. We won't disappear after launch.
+              After launch you get the documentation, and you can come back to us for changes.
             </p>
           </div>
         </div>
@@ -166,7 +166,7 @@ const schema = {
           <div>
             <h3 class="text-xl font-semibold mb-2">Predictable Pricing</h3>
             <p class="text-neutral-700">
-              Fixed quotes. No travel surcharges. No "Vancouver prices." We price for Nanaimo's market.
+              You get a fixed quote in writing before any work starts.
             </p>
           </div>
         </div>

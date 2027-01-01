@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { config } from '../config';
+
+const name = config.operator || 'NanaimoAI';
 ---
 
 <Layout
@@ -31,10 +34,10 @@ import Layout from '../layouts/Layout.astro';
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">Our Mission</h2>
       <p class="text-lg text-neutral-600 mb-6">
-        Nanaimo and Vancouver Island businesses have real operational challenges: manual work eating up team time, inefficient processes wasting money, customer service bottlenecks frustrating growth. AI is the answer. But most AI vendors sell hype—unproven demos, pie-in-the-sky ROI promises, and systems that don't fit your business.
+        Nanaimo and Vancouver Island businesses have real operational challenges: manual work eating up team time, inefficient processes wasting money, customer service bottlenecks frustrating growth. AI can help with some of that, if it's pointed at the right task and somebody checks the results.
       </p>
       <p class="text-lg text-neutral-600">
-        We're different. We focus on one thing: helping you identify the work that's costing you the most time and money, then implementing AI that measurably reduces both. We don't sell buzzwords. We sell results.
+        We're different. We focus on one thing: helping you identify the work that's costing you the most time and money, then implementing AI that measurably reduces both. If it isn't worth doing, we say so.
       </p>
     </div>
   </section>
@@ -55,10 +58,7 @@ import Layout from '../layouts/Layout.astro';
               <strong>Local labor shortage</strong> meant businesses couldn't just hire their way out of manual work. They needed automation.
             </li>
             <li>
-              <strong>Vendors from the city</strong> didn't understand Nanaimo's business culture, margins, or constraints.
-            </li>
-            <li>
-              <strong>Low search volume</strong> meant there was no competition. First-mover advantage for whoever built local AI expertise.
+              <strong>Local help</strong> was hard to find for a small office that just wanted one job fixed.
             </li>
           </ul>
         </div>
@@ -134,12 +134,12 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="text-4xl font-bold mb-12">The People Behind It</h2>
 
       <div class="bg-white p-8 border-2 border-ink max-w-2xl">
-        <h3 class="text-2xl font-semibold mb-3">[YOUR_BUSINESS_NAME]</h3>
+        <h3 class="text-2xl font-semibold mb-3">{name}</h3>
         <p class="text-neutral-600 mb-4">
-          [YOUR_BUSINESS_NAME] is an AI consulting practice focused on helping Nanaimo and Vancouver Island businesses implement automation that actually works.
+          {name} is an AI consulting practice focused on helping Nanaimo and Vancouver Island businesses implement automation that actually works.
         </p>
         <p class="text-neutral-600 mb-4">
-          We focus on contractors, law firms, real estate offices, accounting practices, retail shops, and small manufacturers across the region.
+          It's for contractors, law firms, real estate offices, accounting practices, retail shops, and small manufacturers across the region.
         </p>
         <p class="text-neutral-600">
           We're not a faceless vendor. We're here, we know your market, and we're invested in your success.

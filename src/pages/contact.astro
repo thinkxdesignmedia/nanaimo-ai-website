@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ContactForm from '../components/ContactForm.astro';
+import { config, telHref } from '../config';
 ---
 
 <Layout
@@ -36,19 +37,19 @@ import ContactForm from '../components/ContactForm.astro';
           <h2 class="text-3xl font-bold mb-8">Get in Touch</h2>
 
           <div class="space-y-8">
-            <div>
-              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Phone</p>
-              <a href="tel:[YOUR_PHONE]" class="text-2xl font-semibold text-primary no-underline hover:underline">
-                [YOUR_PHONE]
-              </a>
-            </div>
+            {config.phone && (
+              <div>
+                <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Phone</p>
+                <a href={telHref(config.phone)} class="text-2xl font-semibold text-primary no-underline hover:underline">{config.phone}</a>
+              </div>
+            )}
 
-            <div>
-              <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Email</p>
-              <a href="mailto:[YOUR_EMAIL]" class="text-2xl font-semibold text-primary no-underline hover:underline">
-                [YOUR_EMAIL]
-              </a>
-            </div>
+            {config.email && (
+              <div>
+                <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Email</p>
+                <a href={`mailto:${config.email}`} class="text-2xl font-semibold text-primary no-underline hover:underline break-all">{config.email}</a>
+              </div>
+            )}
 
             <div>
               <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Service Area</p>
@@ -63,7 +64,7 @@ import ContactForm from '../components/ContactForm.astro';
             <div>
               <p class="text-sm font-semibold text-neutral-600 uppercase tracking-wide mb-2">Response Time</p>
               <p class="text-neutral-700">
-                We typically respond within 2 hours during business hours (9am–6pm PT, Mon–Fri).
+                Send the form and we'll reply by email, usually within two business days.
               </p>
             </div>
           </div>
@@ -71,10 +72,10 @@ import ContactForm from '../components/ContactForm.astro';
           <div class="mt-12 p-6 bg-paper">
             <h3 class="font-semibold text-neutral-900 mb-2">What to Expect</h3>
             <ol class="space-y-2 text-neutral-700 text-sm">
-              <li><span class="font-semibold">1.</span> You'll hear from us within 2 hours</li>
+              <li><span class="font-semibold">1.</span> You'll hear from us by email, usually within two business days</li>
               <li><span class="font-semibold">2.</span> We'll schedule a short call at your convenience</li>
               <li><span class="font-semibold">3.</span> We'll ask about your biggest operational bottleneck</li>
-              <li><span class="font-semibold">4.</span> Within 2 business days, you'll get a custom roadmap</li>
+              <li><span class="font-semibold">4.</span> You'll get a written roadmap with the next steps</li>
             </ol>
           </div>
         </div>
@@ -110,7 +111,7 @@ import ContactForm from '../components/ContactForm.astro';
             2
           </div>
           <h3 class="font-semibold text-neutral-900 mb-2">Custom Roadmap</h3>
-          <p class="text-sm text-neutral-600">Within 48 hours, you get a written roadmap showing exactly what AI can do for you.</p>
+          <p class="text-sm text-neutral-600">You get a written roadmap showing which tasks are worth automating.</p>
         </div>
 
         <div class="text-center">

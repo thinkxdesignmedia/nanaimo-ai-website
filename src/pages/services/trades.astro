@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ContactForm from '../../components/ContactForm.astro';
+import OwnNumbers from '../../components/OwnNumbers.astro';
 
 const schema = {
   "@context": "https://schema.org",
@@ -41,7 +42,7 @@ const schema = {
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">The Overhead That's Eating Your Margins</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        Most trades businesses lose 5-8 hours per week to manual dispatch, scheduling, quote prep, and data entry. That's 0.2+ FTE of overhead. When your margins are already tight, that's money on the table.
+        Dispatch, scheduling, quote prep and data entry all take time that nobody bills for. Some of it can be handed to software, with a person checking the result.
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -83,15 +84,13 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             AI matches jobs to technicians based on location, available time, required skills, and historical performance. Route suggestions minimize drive time. Conflicts are caught before schedules get messy.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 2-3 additional billable jobs per week</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
           <h3 class="text-2xl font-semibold mb-3">Automated Quote Generation</h3>
           <p class="text-neutral-600 mb-4">
-            Your standard quotes are generated in seconds from a template. AI fills in customer details, job specifics, and pricing. Sent instantly. No back-and-forth delays.
+            Standard quotes are drafted from your template and your rate sheet. Someone checks the price, then sends it.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 4-6 hours per week + faster close rate</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -99,7 +98,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Techs snap photos on site. AI automatically organizes them, flags safety issues, and uploads to the right place. No manual file management.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 1-2 hours per week + better liability records</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -107,7 +105,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Invoices are created from job data and sent automatically. Late-payment reminders go out without you touching anything. Payment data syncs to accounting.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 3-4 hours per week + faster payment collection</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -115,7 +112,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Job confirmations, "on the way" updates, and completion notifications are sent automatically. Customers always know what's happening.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 2-3 hours per week + fewer customer support calls</p>
         </div>
 
         <div class="bg-white p-8 border-2 border-ink">
@@ -123,7 +119,6 @@ const schema = {
           <p class="text-neutral-600 mb-4">
             Dashboard shows which jobs, customers, and techs are most profitable. Data-driven decisions on pricing, scheduling, and growth.
           </p>
-          <p class="text-sm text-neutral-500">Typical gain: 5-10% margin improvement through better visibility</p>
         </div>
       </div>
     </div>
@@ -159,69 +154,21 @@ const schema = {
         <div class="bg-paper p-8">
           <h3 class="text-2xl font-semibold mb-3">Appliance Repair</h3>
           <p class="text-neutral-600">
-            Quick diagnostic intake, parts inventory management, customer callbacks. AI handles 80% of intake questions before dispatch.
+            Quick diagnostic intake, parts inventory management, customer callbacks. AI collects the details before dispatch.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Numbers -->
-  <section class="py-20">
-    <div class="container">
-      <h2 class="text-4xl font-bold mb-12">The ROI You Can Expect</h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">5-8 hrs</p>
-          <p class="text-neutral-600">Saved per week</p>
-          <p class="text-sm text-neutral-500 mt-2">That's 250+ billable hours annually</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">2-3 jobs</p>
-          <p class="text-neutral-600">More bookings per week</p>
-          <p class="text-sm text-neutral-500 mt-2">From optimization + fewer scheduling conflicts</p>
-        </div>
-        <div class="text-center">
-          <p class="text-5xl font-bold text-primary mb-2">4-6 mo</p>
-          <p class="text-neutral-600">Payback period</p>
-          <p class="text-sm text-neutral-500 mt-2">Profit-positive from month 5</p>
-        </div>
-      </div>
-
-      <div class="bg-paper p-8">
-        <h3 class="text-2xl font-semibold mb-4">Example: 12-Tech HVAC Company</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">Current Costs</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• 1 FTE dispatcher at $50K/year</li>
-              <li>• 2-3 hrs/week route inefficiency</li>
-              <li>• Lost jobs from scheduling conflicts</li>
-              <li>• Total overhead: ~$55-60K/year</li>
-            </ul>
-          </div>
-          <div>
-            <p class="font-semibold text-neutral-900 mb-2">With AI</p>
-            <ul class="space-y-1 text-neutral-700">
-              <li>• Dispatcher focus on customer relationships</li>
-              <li>• Route optimization saves tech time daily</li>
-              <li>• 2-3 additional jobs/week captured</li>
-              <li>• Extra revenue: $40-60K/year (conservative)</li>
-            </ul>
-          </div>
-        </div>
-        <p class="text-primary font-semibold mt-6">Cost: $18-25K implementation. Payback: 4-5 months. Year 2 benefit: $40-60K pure profit.</p>
-      </div>
-    </div>
-  </section>
+  <OwnNumbers />
 
   <!-- Tech Integration -->
   <section class="py-20 bg-white">
     <div class="container">
       <h2 class="text-4xl font-bold mb-4">Works With Your Existing Tools</h2>
       <p class="text-lg text-neutral-600 mb-8">
-        We integrate with your current CRM, invoicing, QuickBooks, Google Calendar — whatever you're already using. No rip-and-replace.
+        We start with the tools you already have. These are common ones. What can be connected depends on your plan with each, and we check that during the audit.
       </p>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
