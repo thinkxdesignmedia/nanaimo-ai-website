@@ -8,16 +8,17 @@ interface Props {
 }
 
 const { post, related } = Astro.props;
-const { title, description, pubDate, updatedDate, category, serviceLink, serviceLabel } = post.data;
+const { title, description, pubDate, updatedDate, category, serviceLink, serviceLabel, faq } = post.data;
 const url = `https://nanaimoai.com/resources/${post.id}`;
 const words = post.body?.split(/\s+/).length ?? 0;
 const minutes = Math.max(3, Math.round(words / 230));
-const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+// Dates are stored as UTC midnight, so format in UTC or visitors west of UTC see the previous day.
+const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 const schema = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: title,
     description,
     datePublished: pubDate.toISOString(),
@@ -37,6 +38,19 @@ const schema = [
       { '@type': 'ListItem', position: 3, name: title, item: url },
     ],
   },
+  ...(faq && faq.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        },
+      ]
+    : []),
 ];
 ---
 
@@ -62,6 +76,18 @@ const schema = [
 
   <div class="container max-w-3xl pb-16 post-body">
     <slot />
+
+    {faq && faq.length > 0 && (
+      <section class="mt-14" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        {faq.map((f) => (
+          <div class="mt-6">
+            <h3 class="mt-0">{f.question}</h3>
+            <p class="mb-0">{f.answer}</p>
+          </div>
+        ))}
+      </section>
+    )}
 
     <aside class="mt-14 p-8 bg-primary/5 border-2 border-ink border-primary/20">
       <h2 class="mt-0">Want to know what this means for your business?</h2>
