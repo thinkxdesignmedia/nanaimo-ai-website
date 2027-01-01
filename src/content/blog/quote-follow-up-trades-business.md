@@ -18,7 +18,7 @@ A customer who has three quotes on the kitchen counter is not comparing them car
 
 The quote itself often doesn't help. A one-page PDF with a total and no timeline or next step makes it easy to put off a decision. A follow-up is what turns a file into a conversation.
 
-Some numbers are worth knowing, with a caveat. BuildOps, a software company that sells to contractors, reports from its own customer data that roughly a third of quotes sent through its platform went unanswered. That's one vendor's sample, not an independent study, so use it as a rough signal. The pattern matches what most owners see: lost work usually comes from silence, not from a clear no.
+One number is worth knowing, with a caveat. In a survey of 76 commercial contractors by BuildOps, a software company that sells to contractors, 29.2 percent said the top place they lose money is quotes that never get followed up. That's a small vendor survey, so use it as a rough signal. The pattern matches what most owners see: lost work usually comes from silence, not from a clear no.
 
 ## The follow-up schedule
 
@@ -85,5 +85,5 @@ Yes, and it matters more. A quote for a roof repair before winter rain or a furn
 
 ## What we checked
 
-- [BuildOps resources on contractor quoting](https://buildops.com/resources/only-14-of-contractors-are-confident-they-catch-every-dollar-owed) for the figure on unanswered quotes. We read the search summary, not the full report. It's one software company's data, not an independent study.
+- [BuildOps resources on contractor quoting](https://buildops.com/resources/only-14-of-contractors-are-confident-they-catch-every-dollar-owed) for the survey figure. It covers 76 commercial contractors and comes from a software company, not an independent study. Checked January 1, 2027.
 - Contractor follow-up articles from [Contractor Accelerator](https://contractoraccelerator.com/blog/how-to-follow-up-on-contractor-quotes-turn-summer-inquiries-into-fall-bookings-part-1) and similar trade publications, reviewed as search results. The schedule and sample messages in this post are our own.
